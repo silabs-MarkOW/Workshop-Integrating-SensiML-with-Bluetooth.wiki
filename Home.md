@@ -1,4 +1,4 @@
-Welcome to the 22Q2-Workshop-4 wiki!
+# 2022Q2 Workshop 4 --- How to Use Peripherals and Sensors to Gather and Report Data
 
 This Workshop will require:
 * Computer with Simplicity Studio 5 v5.3.2 or greater and GSDK 4.0.2 or greater.
