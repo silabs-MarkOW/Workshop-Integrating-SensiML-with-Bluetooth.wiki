@@ -1,1 +1,272 @@
-Welcome to the Workshop-Integrating-SensiML-with-Bluetooth wiki!
+Welcome to the 22Q2-Workshop-4 wiki!
+
+This Workshop will require:
+* Computer with Simplicity Studio 5 v5.3.2 or greater and GSDK 4.0.2 or greater.
+* EFR32xG24 Dev Kit Board BRD2601B
+* Mobile device with EFR Connect app
+* SensiML Knowledge Pack which will have been created in an earlier workshop.
+
+For draft purposes, we will use
+[knowledgepack.zip](files/knowledgepack.zip) which was generated using
+the tutorial [Guitar Note Audio
+Recognition](https://sensiml.com/documentation/application-tutorials/guitar-tuning-notes-audio-recognition.html?highlight=guitar).
+Since the SensiML are still finetuning the content of the
+"sensiml.slcc" file, I have manually edited this file.  If you
+generate your own knowledge packs, there may need to be some
+modifications to the procedure described in this lab.  Just copying
+the modified "sensiml.slcc" from this zip into the new "knowledgepack"
+folder before reopening the project will probably work.
+
+[Wiki Version of Slides](Wiki-Version-of-Slides)
+
+# Introduction 
+
+In this workshop we are going to take a knowledge pack which was
+produced in an earlier Workshop with the SensiML team and we’re going
+to integrate the knowledge pack into a Bluetooth project and a
+leverage the power of machine learning to reduce a stream of data from
+the microphone down to a few Bluetooth notifications.
+
+To summarize the steps we are going to take in this workshop:
+* Build and install generate a bootloader
+* Create SOC empty app we can connect with ERF Connect
+* Integrate the knowledge pack into the application
+* Verify operation
+
+### A few notes on content.
+* When referring to a key or key combination I will enclose the key name within sqare brackets.  For example, "[Ctrl]-[S]" represents pressing the "S" key whicle holding down the "Control" key.
+* In cases where it would be convenient to cut and paste some text, I will present the text as
+<pre>
+Text to cut-n-paste.
+</pre>
+
+# Installing Gecko Bootloader
+
+As noted in slides, you may need to flash the bootloader more frequently than the average Bluetooth developer.
+
+### Launcher Welcome
+When opening simplicity studio for the first time you should be greeted with the following welcome screen.  Note this is the launcher perspective.  If you are not in the launcher perspective, you can click on the launcher button (1) in the upper bar.
+
+With the EFR32xG24 Dev Kit attached to the computer via USB cable you should see an entry in the debug adapters panel at the left (2).  Click on the EFR32xG24 Dev Kit entry.
+![Launcher Welcome](images/launcher1.png)
+
+### Launcher Overview
+Select the "Overview" tab (1).  Verify that you have the current gecko SDK selected in the dropdown (2).
+![Launcher Welcome](images/launcher2.png)
+
+### Example Projects & Demos
+Select the example "Example Projects & Demos" tab (1).  Since the EFR32xG24 Dev Kit has 1536Kb flash and the bootloader we are want is named according to this, we can filter on the keyword 1536kb.  We should find the "Internal Storage Bootloader (single image on 1536kB device).  Click on the "Create" button (3).
+![Launcher Welcome](images/launcher3.png)
+
+### Bootloader New Project Wizard 
+In the "New Project Wizard" dialogue, we retain the defaults and click finish (1).
+![New Project Wizard](images/wizard1.png)
+
+### Bootloader Build
+A new bootloader project configured for the EFR32xG24 has been created in the IDE.  Right-click on the name of the project in the "Project Explorer" panel (1), then select "Build Project" (2) from the context menu.
+![Select Build from menu](images/bootloader-build.png)
+
+### Bootloader Open Flash Dialog
+When the build has completed, open the "Binaries" folder (1), right-click on either the ".s37" or ".hex" files (2) then select "Flash to Device" (3) from the context menu.  
+![Select Flash from menu](images/bootloader-flash-1.png)
+
+### Bootloader Erase and Flash
+Since we will be flashing the application later, we can safely erase the entire flash by clicking the "Erase" button (1).  This should not be done as a rule when flashing an application which requires a bootloader if the bootloader is already present.  Write the bootloader image to flash by pressing "Program" button (2).
+![Select Flash from menu](images/bootloader-flash-2.png)
+
+# Create new project based on Bluetooth SoC Empty
+
+### Return to Launcher Perspective
+From the Launcher perspective, with the EFR32xG24 Dev Kit selected in the "Debug Adapters" panel, select the "Example Projects & Demos" tab, and filter on the keyword "soc empty".  Click "Create" on the project called "Buetooth - SoC Empty" (1).  In the "New Project Wizard" dialog, you may wish to change the name of the project.
+
+![Launcher](images/launcher-soc-empty.png)
+
+### Bluetooth GATT Configurator
+When the new project is open in the Simplicity IDE, select the "gatt_configuration.btconf" (1).  This is the tool with which we edit the structure of the static GATT database. 
+
+![GATT 1](images/gatt-1.png)
+
+### Change Device Name
+First we change the name the device advertises.  Click the "Device Name" characteristic (1) in the "Generic Access" service.  Modify the initial value (2).  Deselect the check box beside the value length (3) this will cause the length to be calculated from the string entered.
+  
+![GATT 2](images/gatt-2.png)
+
+###  Add Custom Service
+We will now add a custom service to contain the characteristic to be used for notifications.  Click on the "add new item" icon (1).  Select "Add Service" from the menu.
+
+![GATT 3](images/gatt-3.png)
+
+### Rename Custom Service
+Click on the newly created service which will be named "Custom Service".  The name can be changed by editing the service name (2).
+
+![GATT 4](images/gatt-4.png)
+
+![GATT 5](images/gatt-5.png)
+
+### Add Custom Characteristic
+With the new service selected, click on the "add new item" icon (1), select "Add Characteristic" from menu.
+
+![GATT 6](images/gatt-6.png)
+
+Select the newly created characteristic. It may be necessary to expand the new service to see the characteristic.
+
+![GATT 7](images/gatt-7.png)
+ 
+### Rename Characteristic and Provide Macro for Handle
+Rename the new characteristic (1).  Select the check box and enter a string for the ID.  This will generate a macro which will have the value of this characteristics handle.  In this example I enter "inference" as the ID, in "gatt_db.h" the macro defined will be "gattdb_inference".
+
+![GATT 8](images/gatt-8.png)
+
+### Set Properties
+Since this characteristic is going to ephemeral, we don't need to allocate space in the GATT database for it.  Select "USER" (1).  Enable the "Notify" property (2).
+
+![GATT 9](images/gatt-9.png)
+
+### Build Application
+Save the GATT database by typing [Ctrl]-[s].  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is changes made will not appear until the next build if the build is started before saving.
+As with bootloader, right-click on project name (1), then select "Build Project" (2)
+
+![GATT 10](images/save-gatt-build.png)
+
+### Flash Application
+At completion of build, right-click on a ".s37" or ".hex" file in the "Binaries" folder (1), then select "Flash to Device" (2) from menu.
+
+![GATT 10](images/gatt-A.png)
+
+### Use EFR Connect
+Open the EFR Connect mobile app.  Select the "Develop" view (1), then select "Browser" (2).  After scanning momentarily, you should see the EFR32xG24 advertisement (3), the name will probably be abbreviated, but the full name is visible bin the details (4).  Connect to the device (5).
+
+![EFR Connect Screenshot](images/efr-connect-1.png)
+![EFR Connect Screenshot](images/efr-connect-2.png)
+
+You should see the custom service listed.  EFR Connect will not be aware of the name used in the GATT Configurator and will refer to is as "Unknown Service".  To examine the characteristics contained, tap "More Info" (6).  This should list an "Unknown Characteristic" and list the "Notify" permission (7).  Tapping "Notify" will toggle the value written to the Client Characteristic Configuration descriptor to request or halt notifications of the characteristic.
+
+![EFR Connect Screenshot](images/efr-connect-3.png)
+![EFR Connect Screenshot](images/efr-connect-4.png)
+
+Since we haven't coded sending notification yet, there will be no data, but we can display the inferences sent as notifications in several formats (8).
+
+![EFR Connect Screenshot](images/efr-connect-5.png)
+
+# Adding SensiML Knowledge Pack to Project
+
+Currently Simplicity Studio does not support importing Partner Software components, so we will need to manually edit the project ".slcp" file.
+
+### Close The Project
+Right-click on the project name in the "Project Explorer" (1), then select "Close Project" from the menu (2).  When the project is in the closed state, it will not display ">" to the left of the name (3).
+
+![close 1](images/close-project-1.png)
+![close 2](images/close-project-2.png)
+
+### Unzip Knowledge Pack into Project
+Unzip the Knowledge Pack into the folder which is the root of the project. This can be done by right-clicking on the closed project (1) and selecting "Browse Files Here" (2) from the menu.  Open "knowledgepack.zip" in another window and drag the "knowledgepack" folder (3) from the zip into the project root folder (4).
+
+![](images/browse-1.png)
+![](images/unzip.png)
+
+### Edit SLCP File
+Open the ".slcp" file in the root folder of the project with a text editor.  Navigate down to the line "component:".  After this line add the following line (1).
+<pre>
+- {id: custom_sensiml}
+</pre> 
+
+![](images/edit-1.png)
+
+Navigate to the end of the file (2) and add the following two lines, then save.:
+<pre>
+component_path:
+- {path: knowledgepack}
+</pre>
+
+![](images/edit-2.png)
+
+
+### Reopen Project
+
+Reopen the project in Simplicity Studio by double-clicking on the project name.  The "knowledgepack" folder (1) should be visible.  
+
+### Regenerate Project
+
+Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Regeneration" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".
+
+![](images/force-generation.png)
+
+### Add Microphone Driver
+Switching to the "Software Components" tab of (1) the ".slcp" file, type "microphone" into the search box (2).  Locate the "Sound level sensor (microphone)" (3), click to select.  A description should appear and an "Install" button (4).  Click "Install" button to add this component to the project.  Dependencies of this component will automatically be installed.
+
+![](images/add-microphone.png) 
+
+### Application Utility Log
+Since the "TensorFlow Lite Micro" already required an "IO Stream" component for debugging, we are may as well include some logging output of our own.  Again under the "Software Components" tab (1), enter "log" into the search box (2), select the "Log" component (3) under "Application" / "Utility" and click "Install" (4).
+
+![](images/add-log.png)
+
+### Configure EUSART
+Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Srteam: EUSART" and select.  Click "Configure" (4).
+
+![vcom](images/vcom-1.png)
+
+If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG32 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
+
+![vcom2](images/vcom-2.png)
+  
+### Update app.c
+
+Completely replace the contents of "app.c" in the project with the contents of this link: [app.c](files/app.c).
+
+### Tune Bluetooth Features
+
+Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll throughthe the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
+
+![](images/remove-feature.png)
+
+We can also remove "OTA DFU" (this will automatically remove "AppLoader"), "GATT Client" and "Security Manager".  Then uncheck "Installed Components" (5), scroll to locate "Bluetooth" / "Feature" ' "Legacy Advertising" (6).  Select and install (7).
+
+![](images/add-feature.png)
+
+### Build and flash
+
+Build the application as before.  Flash application as before.
+
+### Setting Board Controller Baudrate
+
+Unlike USB Serial adaptors, the baudrate set on the computer does not set the baud rate used by the virtual serial port on the EFR32xG24 Dev Kit.  There is a UART on the board which is attached to the VCOM pins of the MCU, the baudrate of this UART must match the baudrate set on the MCU.  The properties of the Board Controller UART may be set by right-clicking on the EFR32xG24 Dev Kit in the "Debug Adapters" panel (1).  Select "Launch Console" from menu (2).
+
+![](images/launch-console.png)
+
+Select the "Admin" tab (3).  Click in the text entry box (4).  Press [Enter] a few times until the "TB>" prompt appears.
+
+![](images/admin-console.png)
+
+The baudrate may be set with the command
+<pre>
+serial vcom config speed 921600
+</pre>
+
+entered into the text box, executed with  [Enter] key.
+
+![](images/baudrate-set.png)
+
+### Testing
+
+Use ERF Connect as before.  Now inferences should appear as the ASCII
+note names as recognized by the SensiML Knowledge Pack.  This is Youtube video is recommended for verifying operation: [Guitar Tuning Notes - Standard EADGBE](https://www.youtube.com/watch?v=DlMrl3EQ1bs).
+
+![](images/note.png)
+
+Monitoring the virtual COM port you should see the logging output.
+<pre>
+[I] SensiML + BLE example
+[I] Advertising started
+[I] Connection opened
+[I] Collection, analysis and notification starting
+Create Interpretor
+Allocate Tensor Arena
+FOUND TENSOR SIZE: 1636
+[I] Collection, analysis and notification stopped
+[I] callbacks: 591, overrun: 0, max_lag: 3072
+[I] Samples processed: 605184, notifications attempted: 33, notifications sent: 33
+[I] 136280 ticks of analysis, 1311292 total ticks, 10 % spent processing data
+[I] Connection closed
+[I] Advertising started
+</pre>

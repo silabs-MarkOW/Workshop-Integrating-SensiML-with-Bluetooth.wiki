@@ -1,0 +1,113 @@
+<?xml version="1.0" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2.7a -->
+<!-- CreationDate: 2022-05-01 11:38:30 -->
+<!-- Magnification: 1 -->
+<svg	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="796pt" height="377pt"
+	viewBox="267 2667 13266 6281">
+<g fill="none">
+<!-- Line -->
+<rect x="300" y="7500" width="150" height="525"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polygon points=" 450,7500 600,7350 600,8175 450,8025"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Circle -->
+<circle cx="2250" cy="7800" r="309"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 2550,7950 2850,7950"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 2550,7650 2850,7650"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<rect x="1950" y="7500" width="75" height="600" fill="#000000"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 12900,7800 12900,6000"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 12300,6000 12900,6600 13500,6000"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 9900,4500 9900,2700"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polyline points=" 9300,2700 9900,3300 10500,2700"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<rect x="5100" y="3450" width="3000" height="1950" rx="105"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Arc -->
+<path d="M 1350,6675 A 1631 1631 0 0 1 1350 8925"
+	stroke="#000000" stroke-width="30px" stroke-dasharray="80 80"/>
+<!-- Arc -->
+<path d="M 1125,8700 A 1268 1268 0 0 0 1125 6900"
+	stroke="#000000" stroke-width="30px" stroke-dasharray="80 80"/>
+<!-- Arc -->
+<path d="M 900,7125 A 909 909 0 0 1 900 8475"
+	stroke="#000000" stroke-width="30px" stroke-dasharray="80 80"/>
+<!-- Arc -->
+<path d="M 675,7350 A 563 563 0 0 1 675 8250"
+	stroke="#000000" stroke-width="30px" stroke-dasharray="80 80"/>
+<!-- Line -->
+<rect x="4800" y="6600" width="2400" height="2100"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polygon points=" 4275,7200 4575,7800 4275,8400 4275,8100 3075,8100 3075,7500 4275,7500 4275,7275
+"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polygon points=" 8550,7200 8850,7800 8550,8400 8550,8100 7350,8100 7350,7500 8550,7500 8550,7275
+"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<rect x="9075" y="6450" width="1800" height="2400"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polygon points=" 12225,7200 12525,7800 12225,8400 12225,8100 11025,8100 11025,7500 12225,7500
+ 12225,7275"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polyline points=" 9900,4500 8100,4500"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polygon points=" 11550,3750 11400,3900 12300,4800 11700,5400 10800,4500 10650,4650 10800,3900
+"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Text -->
+<text xml:space="preserve" x="6600" y="4125" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="216" text-anchor="middle">Mobile Device</text>
+<!-- Text -->
+<text xml:space="preserve" x="6600" y="4500" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="216" text-anchor="middle">Silicon Labs</text>
+<!-- Text -->
+<text xml:space="preserve" x="6600" y="4875" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="216" text-anchor="middle">EFR Connect</text>
+<!-- Text -->
+<text xml:space="preserve" x="6000" y="7275" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">SensiML</text>
+<!-- Text -->
+<text xml:space="preserve" x="6000" y="7770" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">Knowledge</text>
+<!-- Text -->
+<text xml:space="preserve" x="6000" y="8265" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">Pack</text>
+<!-- Text -->
+<text xml:space="preserve" x="3825" y="7875" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="240" text-anchor="middle">256 kbps</text>
+<!-- Text -->
+<text xml:space="preserve" x="8100" y="7950" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="240" text-anchor="middle">~1 bps</text>
+<!-- Text -->
+<text xml:space="preserve" x="9975" y="7050" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">Silicon</text>
+<!-- Text -->
+<text xml:space="preserve" x="9975" y="7545" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">Labs</text>
+<!-- Text -->
+<text xml:space="preserve" x="9975" y="8040" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">Bluetooth</text>
+<!-- Text -->
+<text xml:space="preserve" x="9975" y="8535" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">LE stack</text>
+<!-- Text -->
+<text xml:space="preserve" x="11775" y="7875" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="216" text-anchor="middle">Notification</text>
+<!-- Text -->
+<text xml:space="preserve" x="11700" y="4950" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="216" text-anchor="middle">ISM</text>
+<!-- Text -->
+<text xml:space="preserve" x="11175" y="4275" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="216" text-anchor="middle">2.4</text>
+<!-- Text -->
+<text xml:space="preserve" x="11400" y="4575" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="216" text-anchor="middle">GHz</text>
+</g>
+</svg>

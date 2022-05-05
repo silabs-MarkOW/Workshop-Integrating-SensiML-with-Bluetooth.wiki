@@ -1,0 +1,188 @@
+<?xml version="1.0" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2.7a -->
+<!-- CreationDate: 2022-05-02 09:35:22 -->
+<!-- Magnification: 1 -->
+<svg	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="802pt" height="553pt"
+	viewBox="792 277 13353 9206">
+<g fill="none">
+<!-- Ellipse -->
+<ellipse cx="1950" cy="525" rx="600" ry="225"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<rect x="1275" y="2700" width="1350" height="450"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<rect x="1275" y="3750" width="4950" height="1350"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<rect x="1350" y="5700" width="2625" height="525"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<rect x="7125" y="3750" width="6300" height="1950"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<defs>
+<clipPath id="cp0">
+	<path clip-rule="evenodd" d="M 792,277 H 14145 V 9483 H 792 z
+		M 6539,4410 6501,4350 6539,4290 6282,4332 6282,4368z"/>
+</clipPath>
+</defs>
+<polyline points=" 6225,4050 6900,4050 7125,4200 6900,4350 6300,4350" clip-path="url(#cp0)"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Forward arrow to point 6300,4350 -->
+<polygon points=" 6539,4290 6351,4350 6539,4410 6501,4350 6539,4290"
+	stroke="#000000" stroke-width="30px" stroke-miterlimit="8" fill="#000000"/>
+<!-- Line -->
+<rect x="5250" y="1200" width="2850" height="1200"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<polygon points=" 3450,1575 3450,1875 4800,1875 4800,2025 5100,1725 4800,1425 4800,1575"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polygon points=" 7350,3600 7650,3600 7650,2850 7800,2850 7500,2550 7200,2850 7350,2850"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<polygon points=" 5850,2550 5550,2550 5550,3300 5400,3300 5700,3600 6000,3300 5850,3300"
+	stroke="#000000" stroke-width="8px"/>
+<!-- Line -->
+<defs>
+<clipPath id="cp1">
+	<path clip-rule="evenodd" d="M 792,277 H 14145 V 9483 H 792 z
+		M 1935,1111 1875,1149 1815,1111 1857,1368 1893,1368z"/>
+</clipPath>
+</defs>
+<polyline points=" 1875,750 1875,1350" clip-path="url(#cp1)"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Forward arrow to point 1875,1350 -->
+<polygon points=" 1815,1111 1875,1299 1935,1111 1875,1149 1815,1111"
+	stroke="#000000" stroke-width="30px" stroke-miterlimit="8" fill="#000000"/>
+<!-- Line -->
+<rect x="1275" y="1350" width="2100" height="750"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<defs>
+<clipPath id="cp2">
+	<path clip-rule="evenodd" d="M 792,277 H 14145 V 9483 H 792 z
+		M 1935,2461 1875,2499 1815,2461 1857,2718 1893,2718z"/>
+</clipPath>
+</defs>
+<polyline points=" 1875,2100 1875,2700" clip-path="url(#cp2)"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Forward arrow to point 1875,2700 -->
+<polygon points=" 1815,2461 1875,2649 1935,2461 1875,2499 1815,2461"
+	stroke="#000000" stroke-width="30px" stroke-miterlimit="8" fill="#000000"/>
+<!-- Line -->
+<defs>
+<clipPath id="cp3">
+	<path clip-rule="evenodd" d="M 792,277 H 14145 V 9483 H 792 z
+		M 1935,3511 1875,3549 1815,3511 1857,3768 1893,3768z"/>
+</clipPath>
+</defs>
+<polyline points=" 1875,3150 1875,3750" clip-path="url(#cp3)"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Forward arrow to point 1875,3750 -->
+<polygon points=" 1815,3511 1875,3699 1935,3511 1875,3549 1815,3511"
+	stroke="#000000" stroke-width="30px" stroke-miterlimit="8" fill="#000000"/>
+<!-- Line -->
+<defs>
+<clipPath id="cp4">
+	<path clip-rule="evenodd" d="M 792,277 H 14145 V 9483 H 792 z
+		M 1935,5461 1875,5499 1815,5461 1857,5718 1893,5718z"/>
+</clipPath>
+</defs>
+<polyline points=" 1875,5100 1875,5700" clip-path="url(#cp4)"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Forward arrow to point 1875,5700 -->
+<polygon points=" 1815,5461 1875,5649 1935,5461 1875,5499 1815,5461"
+	stroke="#000000" stroke-width="30px" stroke-miterlimit="8" fill="#000000"/>
+<!-- Line -->
+<defs>
+<clipPath id="cp5">
+	<path clip-rule="evenodd" d="M 792,277 H 14145 V 9483 H 792 z
+		M 1935,6586 1875,6624 1815,6586 1857,6843 1893,6843z"/>
+</clipPath>
+</defs>
+<polyline points=" 1875,6225 1875,6825" clip-path="url(#cp5)"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Forward arrow to point 1875,6825 -->
+<polygon points=" 1815,6586 1875,6774 1935,6586 1875,6624 1815,6586"
+	stroke="#000000" stroke-width="30px" stroke-miterlimit="8" fill="#000000"/>
+<!-- Line -->
+<rect x="1350" y="6825" width="5850" height="2175"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Line -->
+<defs>
+<clipPath id="cp6">
+	<path clip-rule="evenodd" d="M 792,277 H 14145 V 9483 H 792 z
+		M 1036,3915 1074,3975 1036,4035 1293,3993 1293,3957z"/>
+</clipPath>
+</defs>
+<polyline points=" 1875,9000 1875,9450 825,9450 825,3975 1275,3975" clip-path="url(#cp6)"
+	stroke="#000000" stroke-width="30px"/>
+<!-- Forward arrow to point 1275,3975 -->
+<polygon points=" 1036,4035 1224,3975 1036,3915 1074,3975 1036,4035"
+	stroke="#000000" stroke-width="30px" stroke-miterlimit="8" fill="#000000"/>
+<!-- Text -->
+<text xml:space="preserve" x="7200" y="4050" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">sl_bt_on_event(evt):</text>
+<!-- Text -->
+<text xml:space="preserve" x="7500" y="4350" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">switch (SL_BT_MSG_ID(evt-&#62;header)) {</text>
+<!-- Text -->
+<text xml:space="preserve" x="7800" y="4650" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">case &#60;event_id&#62;:</text>
+<!-- Text -->
+<text xml:space="preserve" x="7800" y="5250" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">..</text>
+<!-- Text -->
+<text xml:space="preserve" x="7500" y="5550" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">}</text>
+<!-- Text -->
+<text xml:space="preserve" x="8100" y="4950" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">/* event handler */</text>
+<!-- Text -->
+<text xml:space="preserve" x="5475" y="1650" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="start">Silicon Labs</text>
+<!-- Text -->
+<text xml:space="preserve" x="5475" y="2145" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="start">Bluetooth stack</text>
+<!-- Text -->
+<text xml:space="preserve" x="1950" y="600" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="192" text-anchor="middle">RESET</text>
+<!-- Text -->
+<text xml:space="preserve" x="1425" y="3000" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">app_init():</text>
+<!-- Text -->
+<text xml:space="preserve" x="1425" y="4050" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">sl_system_process_action():</text>
+<!-- Text -->
+<text xml:space="preserve" x="1725" y="4350" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">while  BLE.event_pending()</text>
+<!-- Text -->
+<text xml:space="preserve" x="2025" y="4950" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">sl_bt_on_event(evt)</text>
+<!-- Text -->
+<text xml:space="preserve" x="2025" y="4650" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">evt = BLE.get_event()</text>
+<!-- Text -->
+<text xml:space="preserve" x="1425" y="6075" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">app_process_action():</text>
+<!-- Text -->
+<text xml:space="preserve" x="5475" y="3000" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="end">events</text>
+<!-- Text -->
+<text xml:space="preserve" x="7725" y="3300" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="start">commands</text>
+<!-- Text -->
+<text xml:space="preserve" x="4125" y="1425" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="288" text-anchor="middle">config</text>
+<!-- Text -->
+<text xml:space="preserve" x="8100" y="7125" fill="#000000" font-family="Helvetica Narrow" font-style="italic" font-weight="bold" font-size="240" text-anchor="start">Note: with exception of sl_bt_on_event(),</text>
+<!-- Text -->
+<text xml:space="preserve" x="8100" y="7530" fill="#000000" font-family="Helvetica Narrow" font-style="italic" font-weight="bold" font-size="240" text-anchor="start">pseudocode provides only simple operational</text>
+<!-- Text -->
+<text xml:space="preserve" x="8100" y="8340" fill="#000000" font-family="Helvetica Narrow" font-style="italic" font-weight="bold" font-size="240" text-anchor="start">to illustrate operation.</text>
+<!-- Text -->
+<text xml:space="preserve" x="8100" y="7935" fill="#000000" font-family="Helvetica Narrow" font-style="italic" font-weight="bold" font-size="240" text-anchor="start">overview. Ficticious function names are used</text>
+<!-- Text -->
+<text xml:space="preserve" x="1800" y="8775" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">config_power(normal)</text>
+<!-- Text -->
+<text xml:space="preserve" x="1800" y="8475" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">wait for interrupt</text>
+<!-- Text -->
+<text xml:space="preserve" x="1800" y="8175" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">config_power(sleep)</text>
+<!-- Text -->
+<text xml:space="preserve" x="1800" y="7875" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">sleeptimer_interrupt_after(ticks)</text>
+<!-- Text -->
+<text xml:space="preserve" x="1800" y="7575" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">ticks = t_next_event - now()</text>
+<!-- Text -->
+<text xml:space="preserve" x="1425" y="7200" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">sl_power_manager_sleep():</text>
+<!-- Text -->
+<text xml:space="preserve" x="1425" y="1650" fill="#000000" font-family="Helvetica Narrow" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">sl_system_init():</text>
+<!-- Text -->
+<text xml:space="preserve" x="1725" y="1950" fill="#000000" font-family="Courier" font-style="normal" font-weight="bold" font-size="192" text-anchor="start">BLE.init()</text>
+</g>
+</svg>
