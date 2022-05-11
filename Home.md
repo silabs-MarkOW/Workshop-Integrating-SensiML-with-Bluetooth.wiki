@@ -257,7 +257,7 @@ entered into the text box, executed with  [Enter] key.
 
 ### Testing
 
-Use ERF Connect as before.  Now inferences should appear as the ASCII
+Use EFR Connect as before.  Now inferences should appear as the ASCII
 note names as recognized by the SensiML Knowledge Pack.  This is Youtube video is recommended for verifying operation: [Guitar Tuning Notes - Standard EADGBE](https://www.youtube.com/watch?v=DlMrl3EQ1bs).
 
 ![](images/note.png)
