@@ -210,7 +210,6 @@ Under "Software Components" tab (1), enter "vcom" into search box (2), locate th
 If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to set the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
 
 ![vcom2](images/vcom-2.png)
-![vcom2](images/vcom-3.png)
   
 ### Update app.c
 
@@ -253,6 +252,7 @@ serial vcom config speed 921600
 
 entered into the text box, executed with  [Enter] key.
 
+![](images/baudrate-type.png)
 ![](images/baudrate-set.png)
 
 ### Testing
