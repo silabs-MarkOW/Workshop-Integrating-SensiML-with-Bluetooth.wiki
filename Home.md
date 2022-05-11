@@ -77,12 +77,12 @@ Since we will be flashing the application later, we can safely erase the entire 
 # Create new project based on Bluetooth SoC Empty
 
 ### Return to Launcher Perspective
-From the Launcher perspective, with the EFR32xG24 Dev Kit selected in the "Debug Adapters" panel, select the "Example Projects & Demos" tab, and filter on the keyword "soc empty".  Click "Create" on the project called "Buetooth - SoC Empty" (1).  In the "New Project Wizard" dialog, you may wish to change the name of the project.
+From the Launcher perspective, with the EFR32xG24 Dev Kit selected in the "Debug Adapters" panel, select the "Example Projects & Demos" tab, and filter on the keyword "soc empty".  Click "Create" on the project called "Buetooth - SoC Empty" (1).  In the "New Project Wizard" dialog, you may wish to change the name of the project, otherwise follow same steps as for creating Bootloader project.
 
 ![Launcher](images/launcher-soc-empty.png)
 
 ### Bluetooth GATT Configurator
-When the new project is open in the Simplicity IDE, select the "gatt_configuration.btconf" (1).  This is the tool with which we edit the structure of the static GATT database. 
+When the new project is open in the Simplicity IDE, select the "gatt_configuration.btconf" (1).  This is the tool with which we edit the structure of the static GATT database. If you do not have "gatt_configuration.btconf" open, you can locate it in the "Project Explorer" in the folder "config/btconf". 
 
 ![GATT 1](images/gatt-1.png)
 
@@ -97,7 +97,7 @@ We will now add a custom service to contain the characteristic to be used for no
 ![GATT 3](images/gatt-3.png)
 
 ### Rename Custom Service
-Click on the newly created service which will be named "Custom Service".  The name can be changed by editing the service name (2).
+Click on the newly created service which will be named "Custom Service".  The name can be changed by editing the service name (2).  Here I have renamed the new custom service "ML Recognition".
 
 ![GATT 4](images/gatt-4.png)
 
@@ -123,7 +123,7 @@ Since this characteristic is going to ephemeral, we don't need to allocate space
 ![GATT 9](images/gatt-9.png)
 
 ### Build Application
-Save the GATT database by typing [Ctrl]-[s].  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is changes made will not appear until the next build if the build is started before saving.
+**Save the GATT database by typing [Ctrl]-[s].**  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is changes made will not appear until the next build if the build is started before saving.
 As with bootloader, right-click on project name (1), then select "Build Project" (2)
 
 ![GATT 10](images/save-gatt-build.png)
@@ -185,6 +185,8 @@ component_path:
 
 Reopen the project in Simplicity Studio by double-clicking on the project name.  The "knowledgepack" folder (1) should be visible.  
 
+![](images/reopen.png)
+
 ### Regenerate Project
 
 Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Regeneration" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".
@@ -206,7 +208,7 @@ Under "Software Components" tab (1), enter "vcom" into search box (2), locate th
 
 ![vcom](images/vcom-1.png)
 
-If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG32 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
+If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
 
 ![vcom2](images/vcom-2.png)
   
@@ -224,11 +226,17 @@ We can also remove "OTA DFU" (this will automatically remove "AppLoader"), "GATT
 
 ![](images/add-feature.png)
 
+Apploader is a standalone application which can be used to perform Over-The-Air (OTA) Device Firmware Upgrades (DFU).  You can read more about this feature in [AN1086](https://www.silabs.com/documents/public/application-notes/an1086-gecko-bootloader-bluetooth.pdf).
+
+[UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
+
 ### Build and flash
 
 Build the application as before.  Flash application as before.
 
 ### Setting Board Controller Baudrate
+
+This section documents setting the Board Controller UART baudrate.  The default baudrate for example projects is 115200.  The baudrate entered here should match the setting of EUSART in [Configure EUSART](#configure-eusart) section.
 
 Unlike USB Serial adaptors, the baudrate set on the computer does not set the baud rate used by the virtual serial port on the EFR32xG24 Dev Kit.  There is a UART on the board which is attached to the VCOM pins of the MCU, the baudrate of this UART must match the baudrate set on the MCU.  The properties of the Board Controller UART may be set by right-clicking on the EFR32xG24 Dev Kit in the "Debug Adapters" panel (1).  Select "Launch Console" from menu (2).
 
