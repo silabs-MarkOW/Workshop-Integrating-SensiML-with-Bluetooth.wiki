@@ -1,16 +1,16 @@
 # 2022Q2 Workshop 4 --- How to Use Peripherals and Sensors to Gather and Report Data
 
 This Workshop will require:
-* Computer with Simplicity Studio 5 v5.3.2 or greater and GSDK 4.0.2 or greater.
+* Computer with Simplicity Studio 5 v5.3.2 or greater and GSDK 4.0.2 or greater
 * EFR32xG24 Dev Kit Board BRD2601B
 * Mobile device with EFR Connect app
-* SensiML Knowledge Pack which will have been created in an earlier workshop.
+* SensiML Knowledge Pack which will have been created in an earlier workshop
 
 For draft purposes, we will use
 [knowledgepack.zip](files/knowledgepack.zip) which was generated using
 the tutorial [Guitar Note Audio
 Recognition](https://sensiml.com/documentation/application-tutorials/guitar-tuning-notes-audio-recognition.html?highlight=guitar).
-Since the SensiML are still finetuning the content of the
+Since SensiML is still finetuning the contents of the
 "sensiml.slcc" file, I have manually edited this file.  If you
 generate your own knowledge packs, there may need to be some
 modifications to the procedure described in this lab.  Just copying
@@ -21,16 +21,15 @@ folder before reopening the project will probably work.
 
 # Introduction 
 
-In this workshop we are going to take a knowledge pack which was
-produced in an earlier Workshop with the SensiML team and we’re going
-to integrate the knowledge pack into a Bluetooth project and a
+In this workshop we are going to integrate a knowledge pack, which was
+produced in Session 3 (or 2?) presented by SensiML, into a Bluetooth project and
 leverage the power of machine learning to reduce a stream of data from
 the microphone down to a few Bluetooth notifications.
 
 To summarize the steps we are going to take in this workshop:
-* Build and install generate a bootloader
+* Build and install a bootloader
 * Create SOC empty app we can connect with ERF Connect
-* Integrate the knowledge pack into the application
+* Integrate a SensiML knowledge pack into the application
 * Verify operation
 
 ### A few notes on content.
@@ -118,18 +117,18 @@ Rename the new characteristic (1).  Select the check box and enter a string for 
 ![GATT 8](images/gatt-8.png)
 
 ### Set Properties
-Since this characteristic is going to ephemeral, we don't need to allocate space in the GATT database for it.  Select "USER" (1).  Enable the "Notify" property (2).
+Since this characteristic is going to be ephemeral, we don't need to allocate space in the GATT database for it.  Select "USER" (1).  Enable the "Notify" property (2).
 
 ![GATT 9](images/gatt-9.png)
 
 ### Build Application
-**Save the GATT database by typing [Ctrl]-[s].**  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is changes made will not appear until the next build if the build is started before saving.
+**Save the GATT database by typing [Ctrl]-[s].**  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is, changes made will not appear until the next build if the build is started before saving.
 As with bootloader, right-click on project name (1), then select "Build Project" (2)
 
 ![GATT 10](images/save-gatt-build.png)
 
 ### Flash Application
-At completion of build, right-click on a ".s37" or ".hex" file in the "Binaries" folder (1), then select "Flash to Device" (2) from menu.
+At completion of build, right-click on a ".s37" or ".hex" file in the "Binaries" folder (1), then select "Flash to Device" (2) from menu.  This time, however, since you have already flashed the bootloader, do not click "Erase" button, only "Program" button.
 
 ![GATT 10](images/gatt-A.png)
 
@@ -189,7 +188,7 @@ Reopen the project in Simplicity Studio by double-clicking on the project name. 
 
 ### Regenerate Project
 
-Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Regeneration" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".
+Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Generation" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".  During project generation, you can see progress reported in bar at the bottom right of Simplicity Studio.
 
 ![](images/force-generation.png)
 
@@ -199,7 +198,7 @@ Switching to the "Software Components" tab of (1) the ".slcp" file, type "microp
 ![](images/add-microphone.png) 
 
 ### Application Utility Log
-Since the "TensorFlow Lite Micro" already required an "IO Stream" component for debugging, we are may as well include some logging output of our own.  Again under the "Software Components" tab (1), enter "log" into the search box (2), select the "Log" component (3) under "Application" / "Utility" and click "Install" (4).
+Since the "TensorFlow Lite Micro" already required an "IO Stream" component for debugging, we may as well include some logging output of our own.  Again under the "Software Components" tab (1), enter "log" into the search box (2), select the "Log" component (3) under "Application" / "Utility" and click "Install" (4).
 
 ![](images/add-log.png)
 
@@ -208,9 +207,10 @@ Under "Software Components" tab (1), enter "vcom" into search box (2), locate th
 
 ![vcom](images/vcom-1.png)
 
-If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
+If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to set the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
 
 ![vcom2](images/vcom-2.png)
+![vcom2](images/vcom-3.png)
   
 ### Update app.c
 
@@ -257,7 +257,7 @@ entered into the text box, executed with  [Enter] key.
 
 ### Testing
 
-Use EFR Connect as before.  Now inferences should appear as the ASCII
+Use EFR Connect as before.  Remember to enable notifications of the custom characteristic.  Now inferences should appear as the ASCII
 note names as recognized by the SensiML Knowledge Pack.  This is Youtube video is recommended for verifying operation: [Guitar Tuning Notes - Standard EADGBE](https://www.youtube.com/watch?v=DlMrl3EQ1bs).
 
 ![](images/note.png)
