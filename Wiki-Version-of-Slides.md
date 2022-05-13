@@ -87,31 +87,43 @@ which we will cover shortly.
 ![Health Thermometer Profile](slides/gatt.svg)
 
 GATT has a nested hierarchy.  A Profile is defined by Bluetooth SIG as
-a collection of defined Services combine with some operational
-requirements.  Illustrated here a representation of the Bluetooth
-Health Thermometer Profile.  For a device to be qualified by the SIG
-as implementing this profile it must expose to clients both the Health
-Thermometer Service and the Device Information Service.  In turn each
-of these services must contain certain mandatory Characteristics and
-may contain certain optional characteristics.  Each of these
-Characteristics shall comply with the specified permissions and values
-shall be structures according to Characteristic specification.  Each
-characteristic may contain certain descriptors.  Each service,
-characteristic and descriptor is identified by a UUID.  This UUID
-uniquely specifies the definition of the attribute, there may be
-multiple instances of a given UUID in a GATT database.  In the
-illustration, the Temperature Measurement Characteristic contains a
-Client Characteristic Configuration descriptor, with UUID 0x2902.
-This descriptor is required since the characteristic has the Indicate
-permission.  A client requests that a server send indications or
-notifications for a given characteristic with the appropriate
-permissions, by writing to the CCCD contained in the characteristic.
-A value of 1 would enable notifications, 2 indications and 0 disables
-the request.  Each characteristic which has either notify or indicate
-permission will have a CCCD with UUID 0x2902.  For the purpose of
-sending inferences from the SensiML Knowledge Pack, we will define a
-custom service containing a custom characteristic with the notify
-permission set.
+a collection of defined Services combined with some operational
+requirements, such as interval and duration of fast advertising or
+advertising content.  A representation of the Bluetooth Health
+Thermometer Profile is illustrated in this slide.  For a device to be
+qualified by the SIG as implementing this profile it must expose to
+clients both the Health Thermometer Service and the Device Information
+Service.  In turn each of these services must contain certain
+mandatory Characteristics and may contain certain optional
+Characteristics.  Each of these Characteristics shall comply with the
+specified permissions and values shall be structured according to
+Characteristic specification.  The value associated with a
+characteristic correspond to the data flow, labeled "Value," in the
+preceding slide.  Each Characteristic may contain certain descriptors.
+Descriptors provide additional information about a Characteristic.
+Each service, Characteristic and descriptor is identified by a UUID.
+This UUID uniquely specifies the definition of the attribute, there
+may be multiple instances of a given UUID in a GATT database.  In the
+case where a service contains multiple Characteristics sharing the
+same UUID, the contained descriptors can provide context.  For
+Characteristics which have Notify or Indicate properties, a Client
+Characteristic Configuration descriptor, or CCCD, is required.  The
+CCCD has UUID 0x2902.  In the illustration, the Temperature
+Measurement Characteristic contains a CCCD as required since the
+Characteristic has the Indicate permission.  A client requests that a
+server send indications or notifications for a given Characteristic
+with the appropriate permissions, by writing to the CCCD contained in
+the Characteristic.  A value of 1 would enable notifications, 2
+indications and 0 disables the request.
+
+In addition to the SIG defined services and Characteristics, it is
+allowed to define custom services and Characteristics.  While SIG
+defined UUIDs are generally 16-bit, custom attribute UUIDs are
+128-bit.  It is possible to obtain 16-bit UUIDs from the Bluetooth SIG
+in order to specify an well befined interface for third party
+developers.  For the purpose of sending inferences from the SensiML
+Knowledge Pack, we will define a custom service containing a custom
+Characteristic with the Notify permission set.
 
 # GATT Discovery
 
@@ -120,12 +132,13 @@ You may have observed that the slide showing various GATT operations
 showed the client performing operations with handles.  With very few
 exceptions, almost all GATT operations require handles.  There is a
 process called discovery where the client can get a listing of all
-service, characteristic and descriptor UUID's with permissions and
+service, Characteristic and descriptor UUID's with permissions and
 corresponding handle.  Since the client we are using is EFR Connect,
-we need not dwell on the details.  On the server side we will also use
-handles.  We will define the GATT database at build, thus we can
-define a name for a given characteristic in the configurator which
-will become a preprocessor define mapping the name to handle value.
+we need not dwell on the details of how a client performs discovery.
+On the server side we will also use handles.  We will define the GATT
+database at build, thus we can define a name for a given
+Characteristic in the configurator which will become a preprocessor
+define mapping the name to handle value.
 
 # Connection
 ![Connection sequences for peripheral and central](slides/connection.svg)
@@ -150,14 +163,14 @@ listening for the first packet in the connection as described in the
 connection parameters.  We will implement a peripheral device.
 Fortunately, the stack will take care of all the details, we just need
 to start advertising and wait for a connection event.  For a central
-connection is slightly more work.  It is necessary to filter through a
-potentially large number of advertisements, decoding the packet to
-find a device of interest.  It appears that the operation could be
-optimized by combining the **SCAN** state and the **CONNECT** state.
-However, this is generally not the case because the connection request
-must be sent 150 us after the end of the received advertisement, but
-determining if the advertisement is interesting is generally done in
-application space.
+to establish a connection, it is slightly more work.  It is necessary
+to filter through a potentially large number of advertisements,
+decoding the packet to find a device of interest.  It appears that the
+operation could be optimized by combining the **SCAN** state and the
+**CONNECT** state.  However, this is generally not the case because
+the connection request must be sent 150 us after the end of the
+received advertisement, but determining if the advertisement is
+interesting is generally done in application space.
 
 # Bootloader
 ![Commander screen shots](slides/bootloader.png)
@@ -187,7 +200,7 @@ the "Hardware Accellerator" is set to "Silicon Labs MVP AI Accelerator".
 # Bluetooth Events of Interest
 
 Recalling that events are delivered from the Bluetooth stack to sl_bt_on_event(evt), the following events will be handled:
-* [sl_bt_system_boot](https://docs.silabs.com/bluetooth/3.3/a00032) -- this event indicates that the Bluetooth stack is initialized and ready to receive commands.  We will start advertising using [sl_bt_legacy_advertiser_start()](https://docs.silabs.com/bluetooth/3.3/a00043#gafbe2b47ed2e88b2c96ef028e1df388d3) which will generate a default advertising packet including the device name pulled from in the GATT database characteristic Device Name in the Generic Access service.
+* [sl_bt_system_boot](https://docs.silabs.com/bluetooth/3.3/a00032) -- this event indicates that the Bluetooth stack is initialized and ready to receive commands.  We will start advertising using [sl_bt_legacy_advertiser_start()](https://docs.silabs.com/bluetooth/3.3/a00043#gafbe2b47ed2e88b2c96ef028e1df388d3) which will generate a default advertising packet including the device name pulled from in the GATT database Characteristic, "Device Name", in the Generic Access service.
 * [sl_bt_evt_connection_opened](https://docs.silabs.com/bluetooth/3.3/a00056) -- this event indicates the a central has sent a connection request and the devices are now connected.  This event will include the connection handle which will be required to send notifications.
 * [sl_bt_evt_gatt_server_characteristic_status](https://docs.silabs.com/bluetooth/3.3/a00083) -- this event has two purposes, reporting that the client has acknowledged an indication, or reporting that the client has written to the Client Characteristic Configuration descriptor which generally indicates a request to enable or disable notification or indication.  We will enable or disable data connection, analysis and notification of inferences accordingly.
 * [sl_bt_evt_connection_closed](https://docs.silabs.com/bluetooth/3.3/a00063) -- indicates connection has closed.  If data collection and processing are active they should be halted.  Advertising will be restarted.
