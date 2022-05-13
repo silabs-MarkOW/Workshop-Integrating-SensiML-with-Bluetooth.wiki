@@ -109,7 +109,7 @@ same UUID, the contained descriptors can provide context.  For
 Characteristics which have Notify or Indicate properties, a Client
 Characteristic Configuration descriptor, or CCCD, is required.  The
 CCCD has UUID 0x2902.  In the illustration, the Temperature
-Measurement Characteristic contains a CCCD as required, since the
+Measurement Characteristic contains a CCCD, as required, since the
 Characteristic has the Indicate permission.  A client requests that a
 server send indications or notifications for a given Characteristic
 with the appropriate permissions, by writing to the CCCD contained in
