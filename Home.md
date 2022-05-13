@@ -22,7 +22,7 @@ folder before reopening the project will probably work.
 # Introduction 
 
 In this workshop we are going to integrate a knowledge pack, which was
-produced in Session 3 (or 2?) presented by SensiML, into a Bluetooth project and
+produced in Session 2 presented by SensiML, into a Bluetooth project and
 leverage the power of machine learning to reduce a stream of data from
 the microphone down to a few Bluetooth notifications.
 
@@ -33,7 +33,7 @@ To summarize the steps we are going to take in this workshop:
 * Verify operation
 
 ### A few notes on content.
-* When referring to a key or key combination I will enclose the key name within sqare brackets.  For example, "[Ctrl]-[S]" represents pressing the "S" key whicle holding down the "Control" key.
+* When referring to a key or key combination I will enclose the key name within square brackets.  For example, "[Ctrl]-[S]" represents pressing the "S" key while holding down the "Control" key.
 * In cases where it would be convenient to cut and paste some text, I will present the text as
 <pre>
 Text to cut-n-paste.
@@ -76,7 +76,7 @@ Since we will be flashing the application later, we can safely erase the entire 
 # Create new project based on Bluetooth SoC Empty
 
 ### Return to Launcher Perspective
-From the Launcher perspective, with the EFR32xG24 Dev Kit selected in the "Debug Adapters" panel, select the "Example Projects & Demos" tab, and filter on the keyword "soc empty".  Click "Create" on the project called "Buetooth - SoC Empty" (1).  In the "New Project Wizard" dialog, you may wish to change the name of the project, otherwise follow same steps as for creating Bootloader project.
+From the Launcher perspective, with the EFR32xG24 Dev Kit selected in the "Debug Adapters" panel, select the "Example Projects & Demos" tab, and filter on the keyword "soc empty".  Click "Create" on the project called "Bluetooth - SoC Empty" (1).  In the "New Project Wizard" dialog, you may wish to change the name of the project, otherwise follow same steps as for creating Bootloader project.
 
 ![Launcher](images/launcher-soc-empty.png)
 
@@ -203,7 +203,7 @@ Since the "TensorFlow Lite Micro" already required an "IO Stream" component for 
 ![](images/add-log.png)
 
 ### Configure EUSART
-Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Srteam: EUSART" and select.  Click "Configure" (4).
+Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Stream: EUSART" and select.  Click "Configure" (4).
 
 ![vcom](images/vcom-1.png)
 
@@ -217,7 +217,7 @@ Completely replace the contents of "app.c" in the project with the contents of t
 
 ### Tune Bluetooth Features
 
-Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll throughthe the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
+Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll through the the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
 
 ![](images/remove-feature.png)
 
