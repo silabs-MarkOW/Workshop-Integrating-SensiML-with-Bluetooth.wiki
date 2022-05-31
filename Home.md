@@ -21,6 +21,12 @@ folder before reopening the project will probably work.
 
 # 1 Introduction 
 
+**
+Note, this document is currently being revised.  SensiML are currently
+generating knowledge packs which include 2 source files with cause
+build issues.
+**
+
 In this workshop we are going to integrate a knowledge pack, which was
 produced in Session 2 presented by SensiML, into a Bluetooth project and
 leverage the power of machine learning to reduce a stream of data from
@@ -164,23 +170,23 @@ Since we haven't coded sending notification yet, there will be no data, but we c
 
 ![EFR Connect Screenshot](images/efr-connect-5.png)
 
-# Adding SensiML Knowledge Pack to Project
+# 4 Adding SensiML Knowledge Pack to Project
 
 Currently Simplicity Studio does not support importing Partner Software components, so we will need to manually edit the project ".slcp" file.
 
-### Close The Project
+### 4.1 Close The Project
 Right-click on the project name in the "Project Explorer" (1), then select "Close Project" from the menu (2).  When the project is in the closed state, it will not display ">" to the left of the name (3).
 
 ![close 1](images/close-project-1.png)
 ![close 2](images/close-project-2.png)
 
-### Unzip Knowledge Pack into Project
+### 4.2 Unzip Knowledge Pack into Project
 Unzip the Knowledge Pack into the folder which is the root of the project. This can be done by right-clicking on the closed project (1) and selecting "Browse Files Here" (2) from the menu.  Open "knowledgepack.zip" in another window and drag the "knowledgepack" folder (3) from the zip into the project root folder (4).
 
 ![](images/browse-1.png)
 ![](images/unzip.png)
 
-### Edit SLCP File
+### 4.3 Edit SLCP File
 Open the ".slcp" file in the root folder of the project with a text editor.  Navigate down to the line "component:".  After this line add the following line (1).
 <pre>
 - {id: custom_sensiml}
@@ -196,20 +202,21 @@ component_path:
 
 ![](images/edit-2.png)
 
+### 4.4 Edit sensiml.slcc file
 
-### Reopen Project
+### 4.5 Reopen Project
 
 Reopen the project in Simplicity Studio by double-clicking on the project name.  The "knowledgepack" folder (1) should be visible.  
 
 ![](images/reopen.png)
 
-### Regenerate Project
+### 4.6 Regenerate Project
 
 Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Generation" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".  During project generation, you can see progress reported in bar at the bottom right of Simplicity Studio.
 
 ![](images/force-generation.png)
 
-### Add Microphone Driver
+### 4.7 Add Microphone Driver
 Switching to the "Software Components" tab of (1) the ".slcp" file, type "microphone" into the search box (2).  Locate the "Sound level sensor (microphone)" (3), click to select.  A description should appear and an "Install" button (4).  Click "Install" button to add this component to the project.  Dependencies of this component will automatically be installed.
 
 ![](images/add-microphone.png) 
@@ -228,7 +235,7 @@ If you will be using SensiML's Data Capture Lab to collect data frequently it wo
 
 ![vcom2](images/vcom-2.png)
   
-### Update app.c
+### 4.9 Update app.c
 
 Completely replace the contents of "app.c" in the project with the contents of this link: [app.c](files/app.c).
 
@@ -246,7 +253,7 @@ Apploader is a standalone application which can be used to perform Over-The-Air 
 
 [UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
 
-### Build and flash
+### 4.10 Build and flash
 
 Build the application as before.  Flash application as before.
 
@@ -272,7 +279,7 @@ entered into the text box, executed with  [Enter] key.
 ![](images/baudrate-type.png)
 ![](images/baudrate-set.png)
 
-### Testing
+### 4.11 Testing
 
 Use EFR Connect as before.  Remember to enable notifications of the custom characteristic.  Now inferences should appear as the ASCII
 note names as recognized by the SensiML Knowledge Pack.  This is Youtube video is recommended for verifying operation: [Guitar Tuning Notes - Standard EADGBE](https://www.youtube.com/watch?v=DlMrl3EQ1bs).
