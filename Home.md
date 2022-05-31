@@ -122,7 +122,7 @@ Since this characteristic is going to be ephemeral, we don't need to allocate sp
 ![GATT 9](images/gatt-9.png)
 
 ### Update app.c
-Cut and paste the contents of this [app.c](files/initial-app.c) in to the project.
+Cut and paste the contents of this [app.c](files/simple-app.c) in to the project.
 
 ### Build Application
 **Save the GATT database by typing [Ctrl]-[s].**  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is, changes made will not appear until the next build if the build is started before saving.
