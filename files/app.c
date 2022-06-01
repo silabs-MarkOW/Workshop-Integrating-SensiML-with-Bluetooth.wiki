@@ -40,11 +40,17 @@
 #include "kb.h"
 #include "sl_sleeptimer.h"
 
+// This would be your model index
+#define MODEL_INDEX KB_MODEL_GUITAR_NOTE_RECOGNITION_DEMO_RANK_0_INDEX
+
 #define MIC_SAMPLE_RATE 16000u
 #define MIC_N_CHANNELS 1u
 #define MIC_FRAMES_PER_CALLBACK 1024u
 #define BYTES_PER_FRAME (2 * MIC_N_CHANNELS)
 #define FIFO_SIZE (25* MIC_FRAMES_PER_CALLBACK * MIC_N_CHANNELS)
+
+// labels mapping model inference values to note names
+const char *labels[] = {"Unknown","A","B","D","E","E1","G", "Unknown"};
 
 // The advertising set handle allocated from Bluetooth stack.
 static uint8_t advertising_set_handle = 0xff;
@@ -69,9 +75,6 @@ static volatile uint32_t overrun, callbacks;
 
 // if notification queue is full, save last attempt for  retry
 int last_attempt = 0;
-
-// labels mapping model inference values to note names
-const char *labels[8] = {"Unknown","A","B","D","E","E1","G"};
 
 // statistics for printing performance
 uint32_t ticks_processing, tick_start, max_lag, notifications_sent, samples_processed, notifications_attempted;
@@ -101,13 +104,25 @@ void callback(const int16_t *data, uint32_t n_frames) {
   }
 }
 
+
+sl_status_t send_notification(int inference) {
+  sl_status_t sc;
+  if(7 == inference) return SL_STATUS_NO_MORE_RESOURCE;
+  if((inference >= 0) && (sizeof(labels) > inference*sizeof(char*))) {
+      sc = sl_bt_gatt_server_send_notification(connection, gattdb_inference, strlen(labels[inference]), (uint8_t*)labels[inference]);
+      return sc;
+  }
+  app_log_error("Inference out of bounds (%d)\r\n",inference);
+  return SL_STATUS_ABORT;
+}
+
 void process_model(void) {
   sl_status_t sc;
   int ret;
   uint32_t head, tail, to_send;
   if (last_attempt) { // if last attempt to notify failed, retry
       notifications_attempted++;
-      sc = sl_bt_gatt_server_send_notification(connection, gattdb_inference, strlen(labels[last_attempt]), (uint8_t*)labels[last_attempt]);
+      sc = send_notification(last_attempt);
       if (SL_STATUS_OK == sc) {
           last_attempt = 0;
           notifications_sent++;
@@ -127,10 +142,10 @@ void process_model(void) {
   uint32_t before, after;
   before = sl_sleeptimer_get_tick_count();
   for(uint32_t i = 0; i < to_send; i++) {
-      ret = kb_run_model((SENSOR_DATA_T*)&fifo_data[(tail+i)%FIFO_SIZE], 1, KB_MODEL_Note_Classification_TensorFlow_rank_0_INDEX);
+      ret = kb_run_model((SENSOR_DATA_T*)&fifo_data[(tail+i)%FIFO_SIZE], 1, MODEL_INDEX);
       if(ret > 0) {
           notifications_attempted++;
-          sc = sl_bt_gatt_server_send_notification(connection, gattdb_inference, strlen(labels[ret]), (uint8_t*)labels[ret]);
+          sc = send_notification(ret);
           if(SL_STATUS_OK == sc) { // if last attempt failed but current attempt with new value succeeds last_attempt is stale, discard
               last_attempt = 0;
               notifications_sent++;

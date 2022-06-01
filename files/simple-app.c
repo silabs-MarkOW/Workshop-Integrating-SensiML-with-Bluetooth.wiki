@@ -55,7 +55,8 @@ void advertising_start(void) {
 void app_init(void)
 {
   app_log_info("Hello, World!\r\n");
-  next_tick = 0;}
+  next_tick = 0;
+}
 
 /**************************************************************************//**
  * Application Process Action.
