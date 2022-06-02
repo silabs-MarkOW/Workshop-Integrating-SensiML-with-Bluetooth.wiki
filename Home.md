@@ -99,9 +99,11 @@ so that they have a working project to examine in the case that they
 miss a step during the walk through.
 
 Open the File menu (1), select Import (2)
+
 ![import1](images/import1.png)
 
 Click the Browse button (3) on the Project Search dialog.
+
 ![import2](images/import2.png)
 
 # 5 Create new project based on Bluetooth SoC Empty
