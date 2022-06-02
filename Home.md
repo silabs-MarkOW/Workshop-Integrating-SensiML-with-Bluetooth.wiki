@@ -90,7 +90,7 @@ Since we will be flashing the application later, we can safely erase the entire 
 
 This section is only intended for participants in the workshop.  It does not contain any of the required steps to generate the final project.  This section is intended to provide a fall back plan so that if a participant is unable to follow all required steps, that they will have a working project to work with.
 
-Download this file: [sensiml-ble-section-5.sls](files/sensiml-ble-section-5.sls)
+Download this file: [sensiml-ble-section-7.sls](files/sensiml-ble-section-7.sls)
 
 Make a note of the folder where it has been downloaded.
 
