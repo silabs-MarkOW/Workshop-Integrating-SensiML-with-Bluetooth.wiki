@@ -242,6 +242,8 @@ Since we haven't coded sending notification yet, there will be no data, but we c
 
 Currently Simplicity Studio does not support importing Partner Software components, so we will need to manually edit the project ".slcp" file.
 
+If you do not have your own knowledgepack, you can download this [knowledgepack.zip](files/knowledgepack.zip)
+
 ## 7.1 Close The Project
 Right-click on the project name in the "Project Explorer" (1), then select "Close Project" from the menu (2).  When the project is in the closed state, it will not display ">" to the left of the name (3).
 
