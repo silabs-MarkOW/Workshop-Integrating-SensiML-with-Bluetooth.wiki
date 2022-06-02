@@ -45,9 +45,7 @@ To summarize the steps we are going to take in this workshop:
 Text to cut-n-paste.
 </pre>
 
-# 2 Installing Gecko Bootloader
-
-As noted in slides, you may need to flash the bootloader more frequently than the average Bluetooth developer.
+# 2 Introduction to Simplicity Studio
 
 ## 2.1 Launcher Welcome
 When opening simplicity studio for the first time you should be greeted with the following welcome screen.  Note this is the launcher perspective.  If you are not in the launcher perspective, you can click on the launcher button (1) in the upper bar.
@@ -63,27 +61,32 @@ Select the "Overview" tab (1).  Verify that you have the current gecko SDK selec
 
 ## 2.4 Simplicity Commander
 
-## 2.5 Example Projects & Demos
-Select the example "Example Projects & Demos" tab (1).  Since the EFR32xG24 Dev Kit has 1536Kb flash and the bootloader we are want is named according to this, we can filter on the keyword 1536kb.  We should find the "Internal Storage Bootloader (single image on 1536kB device).  Click on the "Create" button (3).
+# 3 Installing Gecko Bootloader
+
+As noted in slides, you may need to flash the bootloader more frequently than the average Bluetooth developer.
+
+## 2.1 Example Projects & Demos
+In the Launcher Perspective, and the xG24 Dev Kit debug adapter selected in the Debug Adapters panel,  
+select the example "Example Projects & Demos" tab (1).  Since the EFR32xG24 Dev Kit has 1536Kb flash and the bootloader we are want is named according to this, we can filter on the keyword 1536kb.  We should find the "Internal Storage Bootloader (single image on 1536kB device).  Click on the "Create" button (3).
 ![Launcher Welcome](images/launcher3.png)
 
-## 2.6 Bootloader New Project Wizard 
+## 2.2 Bootloader New Project Wizard 
 In the "New Project Wizard" dialogue, we retain the defaults and click finish (1).
 ![New Project Wizard](images/wizard1.png)
 
-## 2.7 Bootloader Build
+## 2.3 Bootloader Build
 A new bootloader project configured for the EFR32xG24 has been created in the IDE.  Right-click on the name of the project in the "Project Explorer" panel (1), then select "Build Project" (2) from the context menu.
 ![Select Build from menu](images/bootloader-build.png)
 
-## 2.8 Bootloader Open Flash Dialog
+## 2.4 Bootloader Open Flash Dialog
 When the build has completed, open the "Binaries" folder (1), right-click on either the ".s37" or ".hex" files (2) then select "Flash to Device" (3) from the context menu.  
 ![Select Flash from menu](images/bootloader-flash-1.png)
 
-## 2.9 Bootloader Erase and Flash
+## 2.5 Bootloader Erase and Flash
 Since we will be flashing the application later, we can safely erase the entire flash by clicking the "Erase" button (1).  This should not be done as a rule when flashing an application which requires a bootloader if the bootloader is already present.  Write the bootloader image to flash by pressing "Program" button (2).
 ![Select Flash from menu](images/bootloader-flash-2.png)
 
-# 3 Import the Final Project
+# 4 Import the Final Project
 
 This section is only intended for participants in the workshop.  It does not contain any of the required steps to generate the final project.  This section is intended to provide a fall back plan so that if a participant is unable to follow all required steps, that they will have a working project to work with.
 
@@ -101,29 +104,29 @@ Open the File menu (1), select Import (2)
 Click the Browse button (3) on the Project Search dialog.
 ![](images/import2.png)
 
-# 3 Create new project based on Bluetooth SoC Empty
+# 5 Create new project based on Bluetooth SoC Empty
 
-## 3.1 Return to Launcher Perspective
+## 5.1 Return to Launcher Perspective
 From the Launcher perspective, with the EFR32xG24 Dev Kit selected in the "Debug Adapters" panel, select the "Example Projects & Demos" tab, and filter on the keyword "soc empty".  Click "Create" on the project called "Bluetooth - SoC Empty" (1).  In the "New Project Wizard" dialog, you may wish to change the name of the project, otherwise follow same steps as for creating Bootloader project.
 
 ![Launcher](images/launcher-soc-empty.png)
 
-## 3.2 Bluetooth GATT Configurator
+## 5.2 Bluetooth GATT Configurator
 When the new project is open in the Simplicity IDE, select the "gatt_configuration.btconf" (1).  This is the tool with which we edit the structure of the static GATT database. If you do not have "gatt_configuration.btconf" open, you can locate it in the "Project Explorer" in the folder "config/btconf". 
 
 ![GATT 1](images/gatt-1.png)
 
-## 3.4 Change Device Name
+## 5.3 Change Device Name
 First we change the name the device advertises.  Click the "Device Name" characteristic (1) in the "Generic Access" service.  Modify the initial value (2).  Deselect the check box beside the value length (3) this will cause the length to be calculated from the string entered.
   
 ![GATT 2](images/gatt-2.png)
 
-##  3.5 Add Custom Service
+##  5.4 Add Custom Service
 We will now add a custom service to contain the characteristic to be used for notifications.  Click on the "add new item" icon (1).  Select "Add Service" from the menu.
 
 ![GATT 3](images/gatt-3.png)
 
-## 3.6 Rename Custom Service
+## 5.5 Rename Custom Service
 Click on the newly created service which will be named "Custom Service".  The name can be changed by editing the service name (2).  Here I have renamed the new custom service "ML Recognition".
 
 ![GATT 4](images/gatt-4.png)
@@ -139,34 +142,36 @@ Select the newly created characteristic. It may be necessary to expand the new s
 
 ![GATT 7](images/gatt-7.png)
  
-## 3.8 Rename Characteristic and Provide Macro for Handle
+## 5.6 Rename Characteristic and Provide Macro for Handle
 Rename the new characteristic (1).  Select the check box and enter a string for the ID.  This will generate a macro which will have the value of this characteristics handle.  In this example I enter "inference" as the ID, in "gatt_db.h" the macro defined will be "gattdb_inference".
 
 ![GATT 8](images/gatt-8.png)
 
-## 3.9 Set Properties
+## 5.7 Set Properties
 Since this characteristic is going to be ephemeral, we don't need to allocate space in the GATT database for it.  Select "USER" (1).  Enable the "Notify" property (2).
 
 ![GATT 9](images/gatt-9.png)
 
-## 3.10 Save GATT database
+## 5.8 Save GATT database
 
-## 3.11 Remove OTA DFU Component
+With gatt_configuration.btconf file active in the editor, type [Ctrl]-[S] to save the file.  The star next to the filename should disappear.
 
-## Tune Bluetooth Features
+![](images/gatt-config-unsaved.png) should become ![](images/gatt-config-unsaved.png)
+
+## 5.9 Remove OTA DFU Component
+
+We can also remove "OTA DFU" (this will automatically remove
+"AppLoader"), "GATT Client" and "Security Manager".  Then uncheck
+"Installed Components" (5), scroll to locate "Bluetooth" / "Feature" '
+"Legacy Advertising" (6).  Select and install (7).
+
+![](images/add-feature.png)
+
+## 5.10 Tune Bluetooth Features
 
 Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll through the the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
 
 ![](images/remove-feature.png)
-
-We can also remove "OTA DFU" (this will automatically remove "AppLoader"), "GATT Client" and "Security Manager".  Then uncheck "Installed Components" (5), scroll to locate "Bluetooth" / "Feature" ' "Legacy Advertising" (6).  Select and install (7).
-
-![](images/add-feature.png)
-
-
-## 3.12 Remove Bluetooth Feature Scanner Component
-
-## 3.13 Remove Bluetooth Stack GATT Client and Security Manager Components
 
 ## 3.15 Add Application / Utility Log Component
 
