@@ -68,7 +68,8 @@ void app_process_action(void)
   sprintf(buffer, "Uptime: %ld",tick >> 15);
   next_tick = tick | 0x7fff;
   sl_bt_gatt_server_notify_all(gattdb_inference, strlen(buffer), (uint8_t*)buffer);
-  app_log_info("Notify all: '%s'\r\n",buffer);}
+  app_log_info("Notify all: '%s'\r\n",buffer);
+}
 
 /**************************************************************************//**
  * Bluetooth stack event handler.
