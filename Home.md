@@ -83,11 +83,21 @@ When the build has completed, open the "Binaries" folder (1), right-click on eit
 Since we will be flashing the application later, we can safely erase the entire flash by clicking the "Erase" button (1).  This should not be done as a rule when flashing an application which requires a bootloader if the bootloader is already present.  Write the bootloader image to flash by pressing "Program" button (2).
 ![Select Flash from menu](images/bootloader-flash-2.png)
 
+# 3 Import the Final Project
+
+This section is only intended for participants in the workshop.  It does not contain any of the required steps to generate the final project.  This section is intended to provide a fall back plan so that if a participant is unable to follow all required steps, that they will have a working project to work with.
+
 ## 2.10 Import Final Project
 
 This step is intended only a fall-back measure for Workshop attendees
 so that they have a working project to examine in the case that they
 miss a step during the walk through.
+
+Open the File menu (1), select Import (2)
+![](images/import1.png)
+
+Click the Browse button (3) on the Project Search dialog.
+![](images/import2.png)
 
 Download this file: [sensiml-ble-section-4.sls](files/sensiml-ble-section-4.sls)
 
