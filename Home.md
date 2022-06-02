@@ -65,24 +65,24 @@ Select the "Overview" tab (1).  Verify that you have the current gecko SDK selec
 
 As noted in slides, you may need to flash the bootloader more frequently than the average Bluetooth developer.
 
-## 2.1 Example Projects & Demos
+## 3.1 Example Projects & Demos
 In the Launcher Perspective, and the xG24 Dev Kit debug adapter selected in the Debug Adapters panel,  
 select the example "Example Projects & Demos" tab (1).  Since the EFR32xG24 Dev Kit has 1536Kb flash and the bootloader we are want is named according to this, we can filter on the keyword 1536kb.  We should find the "Internal Storage Bootloader (single image on 1536kB device).  Click on the "Create" button (3).
 ![Launcher Welcome](images/launcher3.png)
 
-## 2.2 Bootloader New Project Wizard 
+## 3.2 Bootloader New Project Wizard 
 In the "New Project Wizard" dialogue, we retain the defaults and click finish (1).
 ![New Project Wizard](images/wizard1.png)
 
-## 2.3 Bootloader Build
+## 3.3 Bootloader Build
 A new bootloader project configured for the EFR32xG24 has been created in the IDE.  Right-click on the name of the project in the "Project Explorer" panel (1), then select "Build Project" (2) from the context menu.
 ![Select Build from menu](images/bootloader-build.png)
 
-## 2.4 Bootloader Open Flash Dialog
+## 3.4 Bootloader Open Flash Dialog
 When the build has completed, open the "Binaries" folder (1), right-click on either the ".s37" or ".hex" files (2) then select "Flash to Device" (3) from the context menu.  
 ![Select Flash from menu](images/bootloader-flash-1.png)
 
-## 2.5 Bootloader Erase and Flash
+## 3.5 Bootloader Erase and Flash
 Since we will be flashing the application later, we can safely erase the entire flash by clicking the "Erase" button (1).  This should not be done as a rule when flashing an application which requires a bootloader if the bootloader is already present.  Write the bootloader image to flash by pressing "Program" button (2).
 ![Select Flash from menu](images/bootloader-flash-2.png)
 
@@ -177,6 +177,14 @@ Return to the ".slcp" file, select the "Software Components" tab (1).  Check the
 
 ## 5.14 Configure IO Stream EUSART vcom
 
+Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Stream: EUSART" and select.  Click "Configure" (4).
+
+![vcom](images/vcom-1.png)
+
+If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to set the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
+
+![vcom2](images/vcom-2.png)
+  
 ## 5.15 Add Application / Utility Log Component
 
 ## 5.16 Update app.c
@@ -288,15 +296,6 @@ Since the "TensorFlow Lite Micro" already required an "IO Stream" component for 
 
 ![](images/add-log.png)
 
-## Configure EUSART
-Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Stream: EUSART" and select.  Click "Configure" (4).
-
-![vcom](images/vcom-1.png)
-
-If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to set the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
-
-![vcom2](images/vcom-2.png)
-  
 ## 7.8 Update app.c
 
 Completely replace the contents of "app.c" in the project with the contents of this link: [app.c](files/app.c).
