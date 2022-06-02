@@ -186,7 +186,7 @@ If you will be using SensiML's Data Capture Lab to collect data frequently it wo
 ## 5.15 Add Application / Utility Log Component
 
 ## 5.16 Update app.c
-Cut and paste the contents of this [app.c](files/simple-app.c) in to the project.
+Cut and paste the contents of this [app.c](files/section-5/app.c) in to the project.
 
 ## 5.17 Build Application
 **Save the GATT database by typing [Ctrl]-[s].**  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is, changes made will not appear until the next build if the build is started before saving.
