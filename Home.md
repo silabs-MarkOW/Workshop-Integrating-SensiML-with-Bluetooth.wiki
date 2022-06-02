@@ -79,6 +79,16 @@ When the build has completed, open the "Binaries" folder (1), right-click on eit
 Since we will be flashing the application later, we can safely erase the entire flash by clicking the "Erase" button (1).  This should not be done as a rule when flashing an application which requires a bootloader if the bootloader is already present.  Write the bootloader image to flash by pressing "Program" button (2).
 ![Select Flash from menu](images/bootloader-flash-2.png)
 
+### 2.8 Import Final Project
+
+This step is intended only a fall-back measure for Workshop attendees
+so that they have a working project to examine in the case that they
+miss a step during the walk through.
+
+Download this file: [sensiml-ble-section-4.sls](files/sensiml-ble-section-4.sls)
+
+Make a note of the folder where it has been downloaded.
+
 # 3 Create new project based on Bluetooth SoC Empty
 
 ### 3.1 Return to Launcher Perspective
