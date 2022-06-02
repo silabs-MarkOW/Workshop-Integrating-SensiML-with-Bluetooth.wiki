@@ -145,6 +145,17 @@ Since this characteristic is going to be ephemeral, we don't need to allocate sp
 
 ## 3.11 Remove OTA DFU Component
 
+## Tune Bluetooth Features
+
+Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll through the the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
+
+![](images/remove-feature.png)
+
+We can also remove "OTA DFU" (this will automatically remove "AppLoader"), "GATT Client" and "Security Manager".  Then uncheck "Installed Components" (5), scroll to locate "Bluetooth" / "Feature" ' "Legacy Advertising" (6).  Select and install (7).
+
+![](images/add-feature.png)
+
+
 ## 3.12 Remove Bluetooth Feature Scanner Component
 
 ## 3.13 Remove Bluetooth Stack GATT Client and Security Manager Components
@@ -169,111 +180,11 @@ At completion of build, right-click on a ".s37" or ".hex" file in the "Binaries"
 
 ![GATT 10](images/gatt-A.png)
 
-## Use EFR Connect
-Open the EFR Connect mobile app.  Select the "Develop" view (1), then select "Browser" (2).  After scanning momentarily, you should see the EFR32xG24 advertisement (3), the name will probably be abbreviated, but the full name is visible bin the details (4).  Connect to the device (5).
+# 4 Testing the Bluetooth Application
 
-![EFR Connect Screenshot](images/efr-connect-1.png)
-![EFR Connect Screenshot](images/efr-connect-2.png)
+## 4.1 Setting Board Controller Baudrate
 
-You should see the custom service listed.  EFR Connect will not be aware of the name used in the GATT Configurator and will refer to is as "Unknown Service".  To examine the characteristics contained, tap "More Info" (6).  This should list an "Unknown Characteristic" and list the "Notify" permission (7).  Tapping "Notify" will toggle the value written to the Client Characteristic Configuration descriptor to request or halt notifications of the characteristic.
-
-![EFR Connect Screenshot](images/efr-connect-3.png)
-![EFR Connect Screenshot](images/efr-connect-4.png)
-
-Since we haven't coded sending notification yet, there will be no data, but we can display the inferences sent as notifications in several formats (8).
-
-![EFR Connect Screenshot](images/efr-connect-5.png)
-
-# 4 Adding SensiML Knowledge Pack to Project
-
-Currently Simplicity Studio does not support importing Partner Software components, so we will need to manually edit the project ".slcp" file.
-
-## 4.1 Close The Project
-Right-click on the project name in the "Project Explorer" (1), then select "Close Project" from the menu (2).  When the project is in the closed state, it will not display ">" to the left of the name (3).
-
-![close 1](images/close-project-1.png)
-![close 2](images/close-project-2.png)
-
-## 4.2 Unzip Knowledge Pack into Project
-Unzip the Knowledge Pack into the folder which is the root of the project. This can be done by right-clicking on the closed project (1) and selecting "Browse Files Here" (2) from the menu.  Open "knowledgepack.zip" in another window and drag the "knowledgepack" folder (3) from the zip into the project root folder (4).
-
-![](images/browse-1.png)
-![](images/unzip.png)
-
-## 4.3 Edit SLCP File
-Open the ".slcp" file in the root folder of the project with a text editor.  Navigate down to the line "component:".  After this line add the following line (1).
-<pre>
-- {id: custom_sensiml}
-</pre> 
-
-![](images/edit-1.png)
-
-Navigate to the end of the file (2) and add the following two lines, then save.:
-<pre>
-component_path:
-- {path: knowledgepack}
-</pre>
-
-![](images/edit-2.png)
-
-## 4.4 Edit sensiml.slcc file
-
-## 4.5 Reopen Project
-
-Reopen the project in Simplicity Studio by double-clicking on the project name.  The "knowledgepack" folder (1) should be visible.  
-
-![](images/reopen.png)
-
-## 4.6 Regenerate Project
-
-Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Generation" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".  During project generation, you can see progress reported in bar at the bottom right of Simplicity Studio.
-
-![](images/force-generation.png)
-
-## 4.7 Add Microphone Driver
-Switching to the "Software Components" tab of (1) the ".slcp" file, type "microphone" into the search box (2).  Locate the "Sound level sensor (microphone)" (3), click to select.  A description should appear and an "Install" button (4).  Click "Install" button to add this component to the project.  Dependencies of this component will automatically be installed.
-
-![](images/add-microphone.png) 
-
-## Application Utility Log
-Since the "TensorFlow Lite Micro" already required an "IO Stream" component for debugging, we may as well include some logging output of our own.  Again under the "Software Components" tab (1), enter "log" into the search box (2), select the "Log" component (3) under "Application" / "Utility" and click "Install" (4).
-
-![](images/add-log.png)
-
-## Configure EUSART
-Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Stream: EUSART" and select.  Click "Configure" (4).
-
-![vcom](images/vcom-1.png)
-
-If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to set the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
-
-![vcom2](images/vcom-2.png)
-  
-## 4.9 Update app.c
-
-Completely replace the contents of "app.c" in the project with the contents of this link: [app.c](files/app.c).
-
-## Tune Bluetooth Features
-
-Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll through the the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
-
-![](images/remove-feature.png)
-
-We can also remove "OTA DFU" (this will automatically remove "AppLoader"), "GATT Client" and "Security Manager".  Then uncheck "Installed Components" (5), scroll to locate "Bluetooth" / "Feature" ' "Legacy Advertising" (6).  Select and install (7).
-
-![](images/add-feature.png)
-
-Apploader is a standalone application which can be used to perform Over-The-Air (OTA) Device Firmware Upgrades (DFU).  You can read more about this feature in [AN1086](https://www.silabs.com/documents/public/application-notes/an1086-gecko-bootloader-bluetooth.pdf).
-
-[UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
-
-## 4.10 Build and flash
-
-Build the application as before.  Flash application as before.
-
-## Setting Board Controller Baudrate
-
-This section documents setting the Board Controller UART baudrate.  The default baudrate for example projects is 115200.  The baudrate entered here should match the setting of EUSART in [Configure EUSART](#configure-eusart) section.
+This subsection documents setting the Board Controller UART baudrate.  The default baudrate for example projects is 115200.  The baudrate entered here should match the setting of EUSART in [Configure EUSART](#configure-eusart) section.
 
 Unlike USB Serial adaptors, the baudrate set on the computer does not set the baud rate used by the virtual serial port on the EFR32xG24 Dev Kit.  There is a UART on the board which is attached to the VCOM pins of the MCU, the baudrate of this UART must match the baudrate set on the MCU.  The properties of the Board Controller UART may be set by right-clicking on the EFR32xG24 Dev Kit in the "Debug Adapters" panel (1).  Select "Launch Console" from menu (2).
 
@@ -293,7 +204,99 @@ entered into the text box, executed with  [Enter] key.
 ![](images/baudrate-type.png)
 ![](images/baudrate-set.png)
 
-## 4.11 Testing
+## 4.2 Use EFR Connect
+Open the EFR Connect mobile app.  Select the "Develop" view (1), then select "Browser" (2).  After scanning momentarily, you should see the EFR32xG24 advertisement (3), the name will probably be abbreviated, but the full name is visible bin the details (4).  Connect to the device (5).
+
+![EFR Connect Screenshot](images/efr-connect-1.png)
+![EFR Connect Screenshot](images/efr-connect-2.png)
+
+You should see the custom service listed.  EFR Connect will not be aware of the name used in the GATT Configurator and will refer to is as "Unknown Service".  To examine the characteristics contained, tap "More Info" (6).  This should list an "Unknown Characteristic" and list the "Notify" permission (7).  Tapping "Notify" will toggle the value written to the Client Characteristic Configuration descriptor to request or halt notifications of the characteristic.
+
+![EFR Connect Screenshot](images/efr-connect-3.png)
+![EFR Connect Screenshot](images/efr-connect-4.png)
+
+Since we haven't coded sending notification yet, there will be no data, but we can display the inferences sent as notifications in several formats (8).
+
+![EFR Connect Screenshot](images/efr-connect-5.png)
+
+# 5 Adding SensiML Knowledge Pack to Project
+
+Currently Simplicity Studio does not support importing Partner Software components, so we will need to manually edit the project ".slcp" file.
+
+## 5.1 Close The Project
+Right-click on the project name in the "Project Explorer" (1), then select "Close Project" from the menu (2).  When the project is in the closed state, it will not display ">" to the left of the name (3).
+
+![close 1](images/close-project-1.png)
+![close 2](images/close-project-2.png)
+
+## 5.2 Unzip Knowledge Pack into Project
+Unzip the Knowledge Pack into the folder which is the root of the project. This can be done by right-clicking on the closed project (1) and selecting "Browse Files Here" (2) from the menu.  Open "knowledgepack.zip" in another window and drag the "knowledgepack" folder (3) from the zip into the project root folder (4).
+
+![](images/browse-1.png)
+![](images/unzip.png)
+
+## 5.3 Edit SLCP File
+Open the ".slcp" file in the root folder of the project with a text editor.  Navigate down to the line "component:".  After this line add the following line (1).
+<pre>
+- {id: custom_sensiml}
+</pre> 
+
+![](images/edit-1.png)
+
+Navigate to the end of the file (2) and add the following two lines, then save.:
+<pre>
+component_path:
+- {path: knowledgepack}
+</pre>
+
+![](images/edit-2.png)
+
+## 5.4 Edit sensiml.slcc file
+
+## 5.5 Reopen Project
+
+Reopen the project in Simplicity Studio by double-clicking on the project name.  The "knowledgepack" folder (1) should be visible.  
+
+![](images/reopen.png)
+
+## 5.6 Regenerate Project
+
+Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Generation" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".  During project generation, you can see progress reported in bar at the bottom right of Simplicity Studio.
+
+![](images/force-generation.png)
+
+## 5.7 Add Microphone Driver
+Switching to the "Software Components" tab of (1) the ".slcp" file, type "microphone" into the search box (2).  Locate the "Sound level sensor (microphone)" (3), click to select.  A description should appear and an "Install" button (4).  Click "Install" button to add this component to the project.  Dependencies of this component will automatically be installed.
+
+![](images/add-microphone.png) 
+
+## Application Utility Log
+Since the "TensorFlow Lite Micro" already required an "IO Stream" component for debugging, we may as well include some logging output of our own.  Again under the "Software Components" tab (1), enter "log" into the search box (2), select the "Log" component (3) under "Application" / "Utility" and click "Install" (4).
+
+![](images/add-log.png)
+
+## Configure EUSART
+Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Stream: EUSART" and select.  Click "Configure" (4).
+
+![vcom](images/vcom-1.png)
+
+If you will be using SensiML's Data Capture Lab to collect data frequently it would make sense for you to set the the baudrate (5) to 921600 and leave the board controller UART at 921600.  If are using the EFR32xG24 Dev Kit with other demos and projects which use the default 115200 baud, leave as is.  We will cover setting the EF32xG24 Dev Kit board control baudrate a little later.
+
+![vcom2](images/vcom-2.png)
+  
+## 5.9 Update app.c
+
+Completely replace the contents of "app.c" in the project with the contents of this link: [app.c](files/app.c).
+
+Apploader is a standalone application which can be used to perform Over-The-Air (OTA) Device Firmware Upgrades (DFU).  You can read more about this feature in [AN1086](https://www.silabs.com/documents/public/application-notes/an1086-gecko-bootloader-bluetooth.pdf).
+
+[UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
+
+## 5.10 Build and flash
+
+Build the application as before.  Flash application as before.
+
+## 6.1 Testing
 
 Use EFR Connect as before.  Remember to enable notifications of the custom characteristic.  Now inferences should appear as the ASCII
 note names as recognized by the SensiML Knowledge Pack.  This is Youtube video is recommended for verifying operation: [Guitar Tuning Notes - Standard EADGBE](https://www.youtube.com/watch?v=DlMrl3EQ1bs).
