@@ -205,7 +205,7 @@ At completion of build, right-click on a ".s37" or ".hex" file in the "Binaries"
 
 ## 6.1 Setting Board Controller Baudrate
 
-This subsection documents setting the Board Controller UART baudrate.  The default baudrate for example projects is 115200.  The baudrate entered here should match the setting of EUSART in [Configure IO Stream EUSART vcom](514-configure-io-stream-eusart-vcom) section.
+This subsection documents setting the Board Controller UART baudrate.  The default baudrate for example projects is 115200.  The baudrate entered here should match the setting of EUSART in [Configure IO Stream EUSART vcom](#514-configure-io-stream-eusart-vcom) section.
 
 Unlike USB Serial adaptors, the baudrate set on the computer does not set the baud rate used by the virtual serial port on the EFR32xG24 Dev Kit.  There is a UART on the board which is attached to the VCOM pins of the MCU, the baudrate of this UART must match the baudrate set on the MCU.  The properties of the Board Controller UART may be set by right-clicking on the EFR32xG24 Dev Kit in the "Debug Adapters" panel (1).  Select "Launch Console" from menu (2).
 
