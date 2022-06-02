@@ -133,7 +133,7 @@ Click on the newly created service which will be named "Custom Service".  The na
 
 ![GATT 5](images/gatt-5.png)
 
-## 3.7 Add Custom Characteristic
+## 5.6 Add Custom Characteristic
 With the new service selected, click on the "add new item" icon (1), select "Add Characteristic" from menu.
 
 ![GATT 6](images/gatt-6.png)
@@ -142,23 +142,23 @@ Select the newly created characteristic. It may be necessary to expand the new s
 
 ![GATT 7](images/gatt-7.png)
  
-## 5.6 Rename Characteristic and Provide Macro for Handle
+## 5.7 Rename Characteristic and Provide Macro for Handle
 Rename the new characteristic (1).  Select the check box and enter a string for the ID.  This will generate a macro which will have the value of this characteristics handle.  In this example I enter "inference" as the ID, in "gatt_db.h" the macro defined will be "gattdb_inference".
 
 ![GATT 8](images/gatt-8.png)
 
-## 5.7 Set Properties
+## 5.8 Set Properties
 Since this characteristic is going to be ephemeral, we don't need to allocate space in the GATT database for it.  Select "USER" (1).  Enable the "Notify" property (2).
 
 ![GATT 9](images/gatt-9.png)
 
-## 5.8 Save GATT database
+## 5.9 Save GATT database
 
 With gatt_configuration.btconf file active in the editor, type [Ctrl]-[S] to save the file.  The star next to the filename should disappear.
 
 ![](images/gatt-config-unsaved.png) should become ![](images/gatt-config-unsaved.png)
 
-## 5.9 Remove OTA DFU Component
+## 5.10 Remove OTA DFU Component
 
 We can also remove "OTA DFU" (this will automatically remove
 "AppLoader"), "GATT Client" and "Security Manager".  Then uncheck
@@ -167,35 +167,35 @@ We can also remove "OTA DFU" (this will automatically remove
 
 ![](images/add-feature.png)
 
-## 5.10 Tune Bluetooth Features
+## 5.11 Tune Bluetooth Features
 
 Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll through the the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
 
 ![](images/remove-feature.png)
 
-## 3.15 Add Application / Utility Log Component
+## 5.13 Add Services / IO Stream / IO Stream EUSART
 
-## 3.16 Add Services / IO Stream / IO Stream EUSART
+## 5.14 Configure IO Stream EUSART vcom
 
-## 3.17 Configure IO Stream EUSART vcom
+## 5.15 Add Application / Utility Log Component
 
-## 3.18 Update app.c
+## 5.16 Update app.c
 Cut and paste the contents of this [app.c](files/simple-app.c) in to the project.
 
-## 3.19 Build Application
+## 5.17 Build Application
 **Save the GATT database by typing [Ctrl]-[s].**  There is a small issue with the build sequence so that the GATT database gets saved late, which results in lag, that is, changes made will not appear until the next build if the build is started before saving.
 As with bootloader, right-click on project name (1), then select "Build Project" (2)
 
 ![GATT 10](images/save-gatt-build.png)
 
-## 3.20 Flash Application
+## 5.18 Flash Application
 At completion of build, right-click on a ".s37" or ".hex" file in the "Binaries" folder (1), then select "Flash to Device" (2) from menu.  This time, however, since you have already flashed the bootloader, do not click "Erase" button, only "Program" button.
 
 ![GATT 10](images/gatt-A.png)
 
-# 4 Testing the Bluetooth Application
+# 6 Testing the Bluetooth Application
 
-## 4.1 Setting Board Controller Baudrate
+## 6.1 Setting Board Controller Baudrate
 
 This subsection documents setting the Board Controller UART baudrate.  The default baudrate for example projects is 115200.  The baudrate entered here should match the setting of EUSART in [Configure EUSART](#configure-eusart) section.
 
@@ -217,7 +217,7 @@ entered into the text box, executed with  [Enter] key.
 ![](images/baudrate-type.png)
 ![](images/baudrate-set.png)
 
-## 4.2 Use EFR Connect
+## 6.2 Use EFR Connect
 Open the EFR Connect mobile app.  Select the "Develop" view (1), then select "Browser" (2).  After scanning momentarily, you should see the EFR32xG24 advertisement (3), the name will probably be abbreviated, but the full name is visible bin the details (4).  Connect to the device (5).
 
 ![EFR Connect Screenshot](images/efr-connect-1.png)
@@ -232,23 +232,23 @@ Since we haven't coded sending notification yet, there will be no data, but we c
 
 ![EFR Connect Screenshot](images/efr-connect-5.png)
 
-# 5 Adding SensiML Knowledge Pack to Project
+# 7 Adding SensiML Knowledge Pack to Project
 
 Currently Simplicity Studio does not support importing Partner Software components, so we will need to manually edit the project ".slcp" file.
 
-## 5.1 Close The Project
+## 7.1 Close The Project
 Right-click on the project name in the "Project Explorer" (1), then select "Close Project" from the menu (2).  When the project is in the closed state, it will not display ">" to the left of the name (3).
 
 ![close 1](images/close-project-1.png)
 ![close 2](images/close-project-2.png)
 
-## 5.2 Unzip Knowledge Pack into Project
+## 7.2 Unzip Knowledge Pack into Project
 Unzip the Knowledge Pack into the folder which is the root of the project. This can be done by right-clicking on the closed project (1) and selecting "Browse Files Here" (2) from the menu.  Open "knowledgepack.zip" in another window and drag the "knowledgepack" folder (3) from the zip into the project root folder (4).
 
 ![](images/browse-1.png)
 ![](images/unzip.png)
 
-## 5.3 Edit SLCP File
+## 7.3 Edit SLCP File
 Open the ".slcp" file in the root folder of the project with a text editor.  Navigate down to the line "component:".  After this line add the following line (1).
 <pre>
 - {id: custom_sensiml}
@@ -264,21 +264,21 @@ component_path:
 
 ![](images/edit-2.png)
 
-## 5.4 Edit sensiml.slcc file
+## 7.4 Edit sensiml.slcc file
 
-## 5.5 Reopen Project
+## 7.5 Reopen Project
 
 Reopen the project in Simplicity Studio by double-clicking on the project name.  The "knowledgepack" folder (1) should be visible.  
 
 ![](images/reopen.png)
 
-## 5.6 Regenerate Project
+## 7.6 Regenerate Project
 
 Locate the ".slcp" file in the "Project Explorer" (1).  Double-click to open.  In the Overview tab (2), click the "Force Generation" button (3).  This will reparse the modified ".slcp" file and incorporate the contents of "sensiml.slcc".  During project generation, you can see progress reported in bar at the bottom right of Simplicity Studio.
 
 ![](images/force-generation.png)
 
-## 5.7 Add Microphone Driver
+## 7.7 Add Microphone Driver
 Switching to the "Software Components" tab of (1) the ".slcp" file, type "microphone" into the search box (2).  Locate the "Sound level sensor (microphone)" (3), click to select.  A description should appear and an "Install" button (4).  Click "Install" button to add this component to the project.  Dependencies of this component will automatically be installed.
 
 ![](images/add-microphone.png) 
@@ -297,7 +297,7 @@ If you will be using SensiML's Data Capture Lab to collect data frequently it wo
 
 ![vcom2](images/vcom-2.png)
   
-## 5.9 Update app.c
+## 7.8 Update app.c
 
 Completely replace the contents of "app.c" in the project with the contents of this link: [app.c](files/app.c).
 
@@ -305,11 +305,11 @@ Apploader is a standalone application which can be used to perform Over-The-Air 
 
 [UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
 
-## 5.10 Build and flash
+## 7.9 Build and flash
 
 Build the application as before.  Flash application as before.
 
-## 6.1 Testing
+## 8 Testing
 
 Use EFR Connect as before.  Remember to enable notifications of the custom characteristic.  Now inferences should appear as the ASCII
 note names as recognized by the SensiML Knowledge Pack.  This is Youtube video is recommended for verifying operation: [Guitar Tuning Notes - Standard EADGBE](https://www.youtube.com/watch?v=DlMrl3EQ1bs).
