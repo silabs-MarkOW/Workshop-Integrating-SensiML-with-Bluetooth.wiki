@@ -59,27 +59,31 @@ With the EFR32xG24 Dev Kit attached to the computer via USB cable you should see
 Select the "Overview" tab (1).  Verify that you have the current gecko SDK selected in the dropdown (2).
 ![Launcher Welcome](images/launcher2.png)
 
-## 2.3 Example Projects & Demos
+## 2.3 Workaround Possible Issue
+
+## 2.4 Simplicity Commander
+
+## 2.5 Example Projects & Demos
 Select the example "Example Projects & Demos" tab (1).  Since the EFR32xG24 Dev Kit has 1536Kb flash and the bootloader we are want is named according to this, we can filter on the keyword 1536kb.  We should find the "Internal Storage Bootloader (single image on 1536kB device).  Click on the "Create" button (3).
 ![Launcher Welcome](images/launcher3.png)
 
-## 2.4 Bootloader New Project Wizard 
+## 2.6 Bootloader New Project Wizard 
 In the "New Project Wizard" dialogue, we retain the defaults and click finish (1).
 ![New Project Wizard](images/wizard1.png)
 
-## 2.5 Bootloader Build
+## 2.7 Bootloader Build
 A new bootloader project configured for the EFR32xG24 has been created in the IDE.  Right-click on the name of the project in the "Project Explorer" panel (1), then select "Build Project" (2) from the context menu.
 ![Select Build from menu](images/bootloader-build.png)
 
-## 2.6 Bootloader Open Flash Dialog
+## 2.8 Bootloader Open Flash Dialog
 When the build has completed, open the "Binaries" folder (1), right-click on either the ".s37" or ".hex" files (2) then select "Flash to Device" (3) from the context menu.  
 ![Select Flash from menu](images/bootloader-flash-1.png)
 
-## 2.7 Bootloader Erase and Flash
+## 2.9 Bootloader Erase and Flash
 Since we will be flashing the application later, we can safely erase the entire flash by clicking the "Erase" button (1).  This should not be done as a rule when flashing an application which requires a bootloader if the bootloader is already present.  Write the bootloader image to flash by pressing "Program" button (2).
 ![Select Flash from menu](images/bootloader-flash-2.png)
 
-## 2.8 Import Final Project
+## 2.10 Import Final Project
 
 This step is intended only a fall-back measure for Workshop attendees
 so that they have a working project to examine in the case that they
