@@ -44,7 +44,7 @@ Select the "Overview" tab (1).  Verify that you have the current gecko SDK selec
 
 ## 2.3 Workaround Possible Issue
 
-If you observe the following error after connecting xG24 Dev Kit, click Debug Mode Change link.
+If you observe the following error after connecting xG24 Dev Kit, click Debug Mode Change link (1). 
 ![](images/fw-error.png)
 
 In the following dialog, toggle dropdown (2) from MCU to off, then back to MCU, waiting for change to be applied each time.  Do not close the dialog with OK button, clickk Cancel (3).
