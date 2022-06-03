@@ -121,6 +121,16 @@ Click the Browse button (3) on the Project Search dialog.
 
 ![import2](images/import2.png)
 
+Navigate to to folder containing downloaded file.  Click Select button.
+
+Select project name on Project Search dialog, then click Next button.
+
+Click Next button on Build Configurations of the Project dialog.
+
+Click Finish button on Project Configuration dialog.
+
+Project will appear in Project Explorer.
+
 # 5 Create new project based on Bluetooth SoC Empty
 
 ## 5.1 Return to Launcher Perspective
@@ -177,14 +187,22 @@ With gatt_configuration.btconf file active in the editor, type [Ctrl]-[S] to sav
 
 ## 5.10 Remove OTA DFU Component
 
-We can also remove "OTA DFU" (this will automatically remove
-"AppLoader"), "GATT Client" and "Security Manager".  Then uncheck
+Select project .slcp file (1).  Select SOFTWARE COMPONENTS tab (2).  Enter "ota" into keyword filter (3).  Select OTA DFU component (4).  Click Uninstall (5).
+
+![](images/remove-ota-dfu.png)
+
+After this step you can verify that the OTA Service and OTA Control
+characteristic are removed from GATT configuration.
+
+"GATT Client" and "Security Manager".  Then uncheck
 "Installed Components" (5), scroll to locate "Bluetooth" / "Feature" '
 "Legacy Advertising" (6).  Select and install (7).
 
 ![](images/add-feature.png)
 
 ## 5.11 Tune Bluetooth Features
+
+Select project .slcp file (1).  Select SOFTWARE COMPONENTS tab (2).  Clear keyword filter (3).  Check Installed Components checkbox (4).  Uninstall Scanner (5), GATT Client (6) and Security Manager (7).
 
 Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll through the the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
 
