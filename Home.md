@@ -208,6 +208,13 @@ Clear Installed Components checkbox (1), enter "legacy" into keyword filter (2),
 
 ## 5.13 Add Services / IO Stream / IO Stream EUSART
 
+Enter "ios" into keyword filter (1), install IO Stream EUSART component (2)
+
+![](images/add-eusart-1.png)
+
+Click Done (2)
+![](images/add-eusart-1.png)
+
 ## 5.14 Configure IO Stream EUSART vcom
 
 Under "Software Components" tab (1), enter "vcom" into search box (2), locate the "vcom" instance (3) of "IO Stream: EUSART" and select.  Click "Configure" (4).
