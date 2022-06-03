@@ -194,19 +194,17 @@ Select project .slcp file (1).  Select SOFTWARE COMPONENTS tab (2).  Enter "ota"
 After this step you can verify that the OTA Service and OTA Control
 characteristic are removed from GATT configuration.
 
-"GATT Client" and "Security Manager".  Then uncheck
-"Installed Components" (5), scroll to locate "Bluetooth" / "Feature" '
-"Legacy Advertising" (6).  Select and install (7).
-
-![](images/add-feature.png)
-
 ## 5.11 Tune Bluetooth Features
 
 Select project .slcp file (1).  Select SOFTWARE COMPONENTS tab (2).  Clear keyword filter (3).  Check Installed Components checkbox (4).  Uninstall Scanner (5), GATT Client (6) and Security Manager (7).
 
-Return to the ".slcp" file, select the "Software Components" tab (1).  Check the "Installed Components" checkbox (2).  Scroll through the the installed components to locate the "Bluetooth"/ "Feature" components.  Locate and select the "Scanner" component (3), this can be removed since it is unused.  Click the "Uninstall" button (4).
+![](images/tune-bluetooth.png)
 
-![](images/remove-feature.png)
+## 5.12 Add Legacy Advertising Component
+
+Clear Installed Components checkbox (1), enter "legacy" into keyword filter (2), select Legacy Advertising component (3), click Install (4).
+
+![](images/add-legacy.png)
 
 ## 5.13 Add Services / IO Stream / IO Stream EUSART
 
