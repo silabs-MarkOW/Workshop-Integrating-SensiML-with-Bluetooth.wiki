@@ -4,12 +4,11 @@ This Workshop will require:
 * Computer with Simplicity Studio 5 v5.3.2 or greater and GSDK 4.0.2 or greater
 * EFR32xG24 Dev Kit Board BRD2601B
 * Mobile device with EFR Connect app
+
 Option to use:
 * SensiML Knowledge Pack which will have been created in an earlier workshop
 
-
-[Wiki Version of Slides](Wiki-Version-of-Slides)
-
+---
 # 1 Introduction 
 
 In this workshop we are going to integrate a knowledge pack, which was
