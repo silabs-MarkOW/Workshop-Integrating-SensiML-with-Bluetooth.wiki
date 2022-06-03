@@ -274,6 +274,12 @@ component_path:
 
 ## 7.4 Edit sensiml.slcc file
 
+Open knowledgepack/sensiml.slcc in a text editor.  Navigate down to
+the line "source:".  Delete this and the two following lines (1),
+three lines in total.  Save sensiml.slcc
+
+![delete highlighted lines](images/sensiml-slcc.png)
+
 ## 7.5 Reopen Project
 
 Reopen the project in Simplicity Studio by double-clicking on the project name.  The "knowledgepack" folder (1) should be visible.  
