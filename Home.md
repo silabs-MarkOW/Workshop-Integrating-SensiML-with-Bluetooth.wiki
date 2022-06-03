@@ -4,28 +4,13 @@ This Workshop will require:
 * Computer with Simplicity Studio 5 v5.3.2 or greater and GSDK 4.0.2 or greater
 * EFR32xG24 Dev Kit Board BRD2601B
 * Mobile device with EFR Connect app
+Option to use:
 * SensiML Knowledge Pack which will have been created in an earlier workshop
 
-For draft purposes, we will use
-[knowledgepack.zip](files/knowledgepack.zip) which was generated using
-the tutorial [Guitar Note Audio
-Recognition](https://sensiml.com/documentation/application-tutorials/guitar-tuning-notes-audio-recognition.html?highlight=guitar).
-Since SensiML is still finetuning the contents of the
-"sensiml.slcc" file, I have manually edited this file.  If you
-generate your own knowledge packs, there may need to be some
-modifications to the procedure described in this lab.  Just copying
-the modified "sensiml.slcc" from this zip into the new "knowledgepack"
-folder before reopening the project will probably work.
 
 [Wiki Version of Slides](Wiki-Version-of-Slides)
 
 # 1 Introduction 
-
-**
-Note, this document is currently being revised.  SensiML are currently
-generating knowledge packs which include 2 source files with cause
-build issues.
-**
 
 In this workshop we are going to integrate a knowledge pack, which was
 produced in Session 2 presented by SensiML, into a Bluetooth project and
@@ -212,8 +197,9 @@ Enter "ios" into keyword filter (1), install IO Stream EUSART component (2)
 
 ![](images/add-eusart-1.png)
 
-Click Done (2)
-![](images/add-eusart-1.png)
+Click Done (2) to accept vcom as name of EUSART instance.
+
+![](images/add-eusart-2.png)
 
 ## 5.14 Configure IO Stream EUSART vcom
 
@@ -280,7 +266,7 @@ You should see the custom service listed.  EFR Connect will not be aware of the 
 ![EFR Connect Screenshot](images/efr-connect-3.png)
 ![EFR Connect Screenshot](images/efr-connect-4.png)
 
-Since we haven't coded sending notification yet, there will be no data, but we can display the inferences sent as notifications in several formats (8).
+Notifcation should appear are legible messages in the ASCII representation.
 
 ![EFR Connect Screenshot](images/efr-connect-5.png)
 
@@ -377,6 +363,29 @@ FOUND TENSOR SIZE: 1636
 
 # Final Notes
 
+## Bluetooth Events of Interest
+
+Recalling that events are delivered from the Bluetooth stack to sl_bt_on_event(evt), the following events will be handled:
+* [sl_bt_system_boot](https://docs.silabs.com/bluetooth/3.3/a00032) -- this event indicates that the Bluetooth stack is initialized and ready to receive commands.  We will start advertising using [sl_bt_legacy_advertiser_start()](https://docs.silabs.com/bluetooth/3.3/a00043#gafbe2b47ed2e88b2c96ef028e1df388d3) which will generate a default advertising packet including the device name pulled from in the GATT database Characteristic, "Device Name", in the Generic Access service.
+* [sl_bt_evt_connection_opened](https://docs.silabs.com/bluetooth/3.3/a00056) -- this event indicates the a central has sent a connection request and the devices are now connected.  This event will include the connection handle which will be required to send notifications.
+* [sl_bt_evt_gatt_server_characteristic_status](https://docs.silabs.com/bluetooth/3.3/a00083) -- this event has two purposes, reporting that the client has acknowledged an indication, or reporting that the client has written to the Client Characteristic Configuration descriptor which generally indicates a request to enable or disable notification or indication.  We will enable or disable data connection, analysis and notification of inferences accordingly.
+* [sl_bt_evt_connection_closed](https://docs.silabs.com/bluetooth/3.3/a00063) -- indicates connection has closed.  If data collection and processing are active they should be halted.  Advertising will be restarted.
+
+## I2S Microphone Driver
+
+The following functions from the I2S Microphone Driver are used:
+* [sl_mic_init(uint32_t sample_rate, uint8_t channels)](https://docs.silabs.com/gecko-platform/4.0/hardware-driver/api/group-mic#ga9aa3bd76e231fbb07881f0624c70f9f0)
+* [sl_mic_start_streaming(void *buffer, uint32_t n_frames, sl_mic_buffer_ready_callback_t callback)](https://docs.silabs.com/gecko-platform/4.0/hardware-driver/api/group-mic#ga8af3c88d412442d8d6f6de3f6b8267a1) --- will be used as a ping-pong buffer, echo of length n_frames, so sizeof(buffer) >= channels * n_frames * sizeof(int16_t)
+* [sl_mic_stop (void)](https://docs.silabs.com/gecko-platform/4.0/hardware-driver/api/group-mic#ga61629107c3fcb1ef74cfce4be05c1617) --- used to halt data collection, analysis and notification when halting notifications requested by client, or connection loss.
+
+## Knowledge Pack API calls
+
+The following API calls are used:
+* `void kb_model_init()` --- Initialize the parameters of all the models, this function must be run before calling any other functions in the knowledge pack. 
+* `int kb_reset_model(int model_index)` --- Advance the model so it is ready for new sample data. Call this after very classification event is received prior to passing in more data.
+* `int kb_run_model(SENSOR_DATA_T *pSample, int nsensors, int model_index)` --- Stream single sample of data into model pipeline.  This is the main entry point into the pipeline. It is designed to work on streaming data and takes a single timepoint of data as an array as input.
+
+Additional comments are found at [Calling Knowledge Pack APIs from your code](https://sensiml.com/documentation/knowledge-packs/building-a-knowledge-pack-library.html#calling-knowledge-pack-apis-from-your-code)
 Apploader is a standalone application which can be used to perform Over-The-Air (OTA) Device Firmware Upgrades (DFU).  You can read more about this feature in [AN1086](https://www.silabs.com/documents/public/application-notes/an1086-gecko-bootloader-bluetooth.pdf).
 
 [UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
