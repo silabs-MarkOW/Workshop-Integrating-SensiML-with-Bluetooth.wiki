@@ -36,6 +36,7 @@ Text to cut-n-paste.
 When opening simplicity studio for the first time you should be greeted with the following welcome screen.  Note this is the launcher perspective.  If you are not in the launcher perspective, you can click on the launcher button (1) in the upper bar.
 
 With the EFR32xG24 Dev Kit attached to the computer via USB cable you should see an entry in the debug adapters panel at the left (2).  Click on the EFR32xG24 Dev Kit entry.
+
 ![Launcher Welcome](images/launcher1.png)
 
 ## 2.2 Launcher Overview
