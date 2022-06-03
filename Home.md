@@ -74,7 +74,11 @@ To open Simplicity Commander, with xG24 Dev Kit debugg adapter selected in Debug
 
 Connect to xG24 using dropdown (4) to select serial number (same as displayed in Debug Adapter panel)
 
+![](images/commander-select.png)
+
 In Kit View (4) Commander displays VCOM port (5).
+
+![](images/commander-kit.png)
 
 # 3 Installing Gecko Bootloader
 
