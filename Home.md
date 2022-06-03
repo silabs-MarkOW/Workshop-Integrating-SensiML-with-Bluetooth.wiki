@@ -184,6 +184,10 @@ If you will be using SensiML's Data Capture Lab to collect data frequently it wo
 ![vcom2](images/vcom-2.png)
   
 ## 5.15 Add Application / Utility Log Component
+Since the "TensorFlow Lite Micro" already required an "IO Stream" component for debugging, we may as well include some logging output of our own.  Again under the "Software Components" tab (1), enter "log" into the search box (2), select the "Log" component (3) under "Application" / "Utility" and click "Install" (4).
+
+![](images/add-log.png)
+
 
 ## 5.16 Update app.c
 Cut and paste the contents of this [app.c](files/section-5/app.c) in to the project.
@@ -297,18 +301,9 @@ Switching to the "Software Components" tab of (1) the ".slcp" file, type "microp
 
 ![](images/add-microphone.png) 
 
-## Application Utility Log
-Since the "TensorFlow Lite Micro" already required an "IO Stream" component for debugging, we may as well include some logging output of our own.  Again under the "Software Components" tab (1), enter "log" into the search box (2), select the "Log" component (3) under "Application" / "Utility" and click "Install" (4).
-
-![](images/add-log.png)
-
 ## 7.8 Update app.c
 
 Completely replace the contents of "app.c" in the project with the contents of this link: [app.c](files/app.c).
-
-Apploader is a standalone application which can be used to perform Over-The-Air (OTA) Device Firmware Upgrades (DFU).  You can read more about this feature in [AN1086](https://www.silabs.com/documents/public/application-notes/an1086-gecko-bootloader-bluetooth.pdf).
-
-[UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
 
 ## 7.9 Build and flash
 
@@ -337,3 +332,9 @@ FOUND TENSOR SIZE: 1636
 [I] Connection closed
 [I] Advertising started
 </pre>
+
+# Final Notes
+
+Apploader is a standalone application which can be used to perform Over-The-Air (OTA) Device Firmware Upgrades (DFU).  You can read more about this feature in [AN1086](https://www.silabs.com/documents/public/application-notes/an1086-gecko-bootloader-bluetooth.pdf).
+
+[UG434: Silicon Labs Bluetooth® C Application Developer's Guide for SDK v3.x](https://www.silabs.com/documents/public/user-guides/ug434-bluetooth-c-soc-dev-guide-sdk-v3x.pdf) will be useful for further details.  Section 4.2 describes the components mentioned above.
