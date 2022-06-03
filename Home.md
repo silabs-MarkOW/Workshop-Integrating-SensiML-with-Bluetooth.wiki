@@ -68,6 +68,14 @@ In the following dialog, toggle dropdown (2) from MCU to off, then back to MCU, 
 
 ## 2.4 Simplicity Commander
 
+To open Simplicity Commander, with xG24 Dev Kit debugg adapter selected in Debug Adapters panel, click COMPATIBLE TOOLS tab (1), then click Launch button (2).
+
+![](images/commander-launch.png)
+
+Connect to xG24 using dropdown (4) to select serial number (same as displayed in Debug Adapter panel)
+
+In Kit View (4) Commander displays VCOM port (5).
+
 # 3 Installing Gecko Bootloader
 
 As noted in slides, you may need to flash the bootloader more frequently than the average Bluetooth developer.
